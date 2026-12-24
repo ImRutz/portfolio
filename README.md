@@ -1,6 +1,6 @@
 # Rutz — Portfolio
 
-Static portfolio website for **Rutz** — Laravel, PHP, Python & Rust Backend Developer.
+Static portfolio website for **Rutz** - Laravel, PHP, Python & Rust Backend Developer, with HTML5, CSS3 & JavaScript on the frontend.
 Theme: *Laravel Artisan Terminal* — a dark teal-obsidian canvas with sky-blue + teal accents, no frameworks and no build step. Content is synced with the `ImRutz/ImRutz` GitHub profile README.
 
 **Live:** https://imrutz.github.io/portfolio/
@@ -10,9 +10,9 @@ Theme: *Laravel Artisan Terminal* — a dark teal-obsidian canvas with sky-blue 
 | Section | Description |
 | --- | --- |
 | Hero | Suisei portrait photo, `RUTZ` title, typing effect with artisan commands, `boot.log` panel (route list + tests + OpenCode) |
-| `01 / About` | `./whoami --profile` output (including `favorite_tool`, `toolkit_deck`, `favorite_agent`, `ai_command_deck`) |
+| `01 / About` | `./whoami --profile` output (including `frontend_stack`, `favorite_tool`, `toolkit_deck`, `favorite_agent`, `ai_command_deck`) |
 | `02 / Tech Stack` | PHP 8, Laravel 8, Python 3, Rust, MySQL, Docker, Git, REST API, HTML5, CSS3, JavaScript |
-| `03 / Artisan Command Deck` | Hoshimachi Suisei mascot + `python` as daily driver + tool table (Python 3, Laravel 8, PHP 8, Rust, MySQL, Docker) |
+| `03 / Artisan Command Deck` | Hoshimachi Suisei mascot + `python` as daily driver + tool table (Python 3, Laravel 8, PHP 8, Rust, HTML5, CSS3, JavaScript, MySQL, Docker) |
 | `04 / AI Command Deck` | OpenCode agent card + agent table & cards: OpenCode (Daily Favorite), Claude (Design & UI), Gemini (Free & Research), Codex (Problem Solving) |
 | `05 / Projects` | `rust-dupfind` (zero-dependency Rust duplicate file finder CLI, FNV-1a + byte verification, 34 tests), `python-api` (FastAPI + SQLite task API, 21 pytest tests), `python-toolkit` (pytool zero-dependency CLI, 49 unittest tests), `laravel-api` (Articles & Article Categories) and `laravel-belajar` (8 CRUD resources) + endpoint/command tables |
 | `06 / Terminal` | Interactive terminal — try `help`, `whoami`, `ai`, `projects`, `stack`, `contact`, `banner`, `clear` |

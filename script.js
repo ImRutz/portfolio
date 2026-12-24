@@ -310,6 +310,7 @@
           print('Rutz · Backend Developer · Indonesia', 'accent');
           print('focus          : Laravel · REST API · Backend Development', 'out');
           print('also           : Python 3 · Rust', 'out');
+          print('frontend       : HTML5 · CSS3 · JavaScript (vanilla)', 'out');
           print('favorite_tool  : python (daily driver)', 'out');
           print('favorite_agent : OpenCode (daily driver)', 'out');
           break;
