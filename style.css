@@ -77,7 +77,7 @@ code {
 .bg-grid {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
   background-image:
     linear-gradient(rgba(45, 212, 191, 0.045) 1px, transparent 1px),
@@ -656,6 +656,189 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
 }
 
 /* ==========================================================================
+   FX 1 — PARTICLE / MATRIX CANVAS (fixed, behind content)
+   ========================================================================== */
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   FX 2 — SCROLL PROGRESS BAR
+   ========================================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  z-index: 100;
+  background: rgba(7, 25, 23, 0.85);
+  pointer-events: none;
+}
+.scroll-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--amber-2), var(--amber), var(--gold) 55%, var(--teal));
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.75), 0 0 4px rgba(45, 212, 191, 0.6);
+  transform-origin: left center;
+  will-change: width;
+}
+
+/* ==========================================================================
+   FX 3 — ACTIVE NAV LINK
+   ========================================================================== */
+.nav a.active {
+  color: var(--amber);
+  border-color: rgba(251, 191, 36, 0.45);
+  background: #071917;
+  box-shadow: inset 0 -2px 0 var(--amber-2);
+}
+.nav a.active .dim { color: var(--amber-3); }
+
+/* ==========================================================================
+   FX 4 — BORDER BEAM (rotating conic light along panel edges)
+   ========================================================================== */
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.boot-panel,
+.terminal-box,
+.live-term,
+.project {
+  position: relative;
+}
+
+.boot-panel::before,
+.terminal-box::before,
+.live-term::before,
+.project::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 3;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 300deg,
+    rgba(251, 191, 36, 0.15) 318deg,
+    var(--amber) 336deg,
+    var(--gold) 346deg,
+    var(--teal) 354deg,
+    rgba(45, 212, 191, 0.15) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.85;
+  animation: beam-spin 5.5s linear infinite;
+}
+
+.project::before { animation-delay: -1.8s; opacity: 0.6; }
+.project:hover::before { opacity: 1; }
+.live-term::before { animation-delay: -3.2s; }
+
+@keyframes beam-spin {
+  to { --beam-angle: 360deg; }
+}
+
+/* ==========================================================================
+   FX 5 — CURSOR-FOLLOW GLOW + 3D TILT
+   ========================================================================== */
+.project::after,
+.stack-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(251, 191, 36, 0.16),
+    rgba(45, 212, 191, 0.07) 38%,
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.project:hover::after,
+.stack-card:hover::after { opacity: 1; }
+
+/* content sits above the glow layer */
+.project > * { position: relative; z-index: 2; }
+
+.tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.tilt.is-tilting { transition: border-color 0.25s, box-shadow 0.25s; }
+.tilt:not(.is-tilting) { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s, box-shadow 0.25s; }
+
+/* ==========================================================================
+   FX 6 — CRT SCANLINES + ROLLING BAND
+   ========================================================================== */
+.crt {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(3, 10, 9, 0.22) 0px,
+    rgba(3, 10, 9, 0.22) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.55;
+  animation: crt-flicker 6s steps(60) infinite;
+}
+
+.crt-band {
+  position: fixed;
+  left: 0; right: 0;
+  top: 0;
+  height: 140px;
+  z-index: 61;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(94, 234, 212, 0.045) 45%,
+    rgba(251, 191, 36, 0.05) 55%,
+    transparent 100%
+  );
+  animation: crt-roll 9s linear infinite;
+  will-change: transform;
+}
+
+@keyframes crt-roll {
+  0% { transform: translateY(-160px); }
+  100% { transform: translateY(105vh); }
+}
+
+@keyframes crt-flicker {
+  0%, 100% { opacity: 0.55; }
+  8% { opacity: 0.5; }
+  9% { opacity: 0.58; }
+  40% { opacity: 0.54; }
+  41% { opacity: 0.5; }
+  72% { opacity: 0.57; }
+  73% { opacity: 0.52; }
+}
+
+/* ==========================================================================
    REVEAL ANIMATION
    ========================================================================== */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
@@ -693,4 +876,14 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .pulse, .cursor, .win-dots .d { animation: none; }
+  .boot-panel::before, .terminal-box::before, .live-term::before, .project::before { animation: none; }
+  .crt { animation: none; }
+  .crt-band { display: none; }
+  #fx-canvas { opacity: 0.6; }
+  .tilt:not(.is-tilting) { transition: none; }
+}
+
+/* touch devices: no tilt/glow-follow, keep everything else */
+@media (hover: none) {
+  .project::after, .stack-card::after { display: none; }
 }

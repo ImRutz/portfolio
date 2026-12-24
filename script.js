@@ -17,12 +17,85 @@
         if (entry.isIntersecting) {
           entry.target.classList.add('in');
           io.unobserve(entry.target);
+          decodeTitlesIn(entry.target);
         }
       });
     }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ----------------------------------------------------------------------
+     1b. SECTION TITLE DECODE EFFECT
+     ---------------------------------------------------------------------- */
+  var GLYPHS = '!<>-_\\/[]{}=+*^?#01%&@$';
+
+  var decodeTitle = function (title) {
+    if (!title || title.dataset.decoded) return;
+    title.dataset.decoded = '1';
+
+    var numEl = title.querySelector('.num');
+    var prefix = numEl ? numEl.textContent : '';
+    var rest = '';
+    for (var n = 0; n < title.childNodes.length; n++) {
+      if (title.childNodes[n].nodeType === 3) rest += title.childNodes[n].textContent;
+    }
+    if (!rest.trim()) return;
+
+    var total = rest.length;
+    var frameMs = 34;
+    var revealMs = total * 26; // chars lock in left-to-right
+    var start = null;
+
+    var render = function (elapsed) {
+      var out = '';
+      for (var i = 0; i < total; i++) {
+        var ch = rest[i];
+        if (ch === ' ') { out += ' '; continue; }
+        var lockAt = (i / total) * revealMs;
+        if (elapsed >= lockAt) {
+          out += ch;
+        } else {
+          out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+        }
+      }
+      title.innerHTML = '';
+      if (prefix) {
+        var s = document.createElement('span');
+        s.className = 'num';
+        s.textContent = prefix;
+        title.appendChild(s);
+      }
+      title.appendChild(document.createTextNode(out));
+    };
+
+    var step = function (ts) {
+      if (start === null) start = ts;
+      var elapsed = ts - start;
+      if (elapsed >= revealMs + 90) {
+        title.innerHTML = '';
+        if (prefix) {
+          var s = document.createElement('span');
+          s.className = 'num';
+          s.textContent = prefix;
+          title.appendChild(s);
+        }
+        title.appendChild(document.createTextNode(rest));
+        return;
+      }
+      render(elapsed);
+      window.requestAnimationFrame(step);
+    };
+
+    if (reduceMotion) return;
+    window.requestAnimationFrame(step);
+  };
+
+  function decodeTitlesIn(root) {
+    if (!root || !root.querySelectorAll) return;
+    var titles = root.querySelectorAll('.section-title');
+    titles.forEach(function (t) { decodeTitle(t); });
   }
 
   /* ----------------------------------------------------------------------
@@ -285,7 +358,269 @@
   }
 
   /* ----------------------------------------------------------------------
-     5. FOOTER YEAR
+     5. SCROLL PROGRESS BAR + ACTIVE NAV LINK
+     ---------------------------------------------------------------------- */
+  var bar = document.getElementById('scroll-bar');
+  var ticking = false;
+
+  var updateProgress = function () {
+    ticking = false;
+    if (!bar) return;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.width = (ratio * 100).toFixed(2) + '%';
+  };
+
+  if (bar) {
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(updateProgress); }
+    }, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+  }
+
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var sections = navLinks
+    .map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); })
+    .filter(Boolean);
+
+  var setActiveNav = function (id) {
+    navLinks.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+    });
+  };
+
+  if ('IntersectionObserver' in window && sections.length) {
+    var visible = {};
+    var navIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { visible[entry.target.id] = entry.isIntersecting; });
+      // pick the section closest to the top that is currently in the band
+      var current = '';
+      for (var i = 0; i < sections.length; i++) {
+        if (visible[sections[i].id]) { current = sections[i].id; break; }
+      }
+      setActiveNav(current);
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+    sections.forEach(function (sec) { navIO.observe(sec); });
+  }
+
+  /* ----------------------------------------------------------------------
+     6. CURSOR-FOLLOW GLOW + 3D TILT ON CARDS
+     ---------------------------------------------------------------------- */
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (finePointer && !reduceMotion) {
+    var tiltEls = document.querySelectorAll('.project, .stack-card');
+    var MAX_TILT = 4.5; // degrees
+
+    tiltEls.forEach(function (card) {
+      card.classList.add('tilt');
+      var raf = null;
+      var rx = 0, ry = 0, mx = 50, my = 50;
+
+      var apply = function () {
+        raf = null;
+        card.style.transform =
+          'perspective(1000px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateZ(0)';
+        card.style.setProperty('--mx', mx.toFixed(1) + '%');
+        card.style.setProperty('--my', my.toFixed(1) + '%');
+      };
+
+      card.addEventListener('pointermove', function (e) {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        var r = card.getBoundingClientRect();
+        mx = ((e.clientX - r.left) / r.width) * 100;
+        my = ((e.clientY - r.top) / r.height) * 100;
+        ry = ((mx - 50) / 50) * MAX_TILT;
+        rx = -((my - 50) / 50) * MAX_TILT;
+        card.classList.add('is-tilting');
+        if (!raf) raf = window.requestAnimationFrame(apply);
+      });
+
+      card.addEventListener('pointerleave', function () {
+        if (raf) { window.cancelAnimationFrame(raf); raf = null; }
+        card.classList.remove('is-tilting');
+        card.style.transform = '';
+      });
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+     7. PARTICLE CONSTELLATION CANVAS (ambient background)
+     ---------------------------------------------------------------------- */
+  var canvas = document.getElementById('fx-canvas');
+  if (canvas && canvas.getContext) {
+    var ctx = canvas.getContext('2d');
+    var particles = [];
+    var W = 0, H = 0, DPR = 1;
+    var pointer = { x: -9999, y: -9999, active: false };
+    var LINK_DIST = 130;
+    var MOUSE_DIST = 170;
+    var particleRaf = null;
+    var lastFrame = 0;
+
+    var COLORS = [
+      [45, 212, 191],   // teal
+      [45, 212, 191],
+      [94, 234, 212],   // teal-light
+      [251, 191, 36],   // amber
+      [251, 191, 36],
+      [253, 230, 138]   // amber-light
+    ];
+
+    var rand = function (min, max) { return min + Math.random() * (max - min); };
+
+    var makeParticles = function () {
+      var area = W * H;
+      var count = Math.round(area / 15000);
+      count = Math.max(26, Math.min(88, count));
+      particles = [];
+      for (var i = 0; i < count; i++) {
+        var c = COLORS[Math.floor(Math.random() * COLORS.length)];
+        particles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: rand(-0.22, 0.22),
+          vy: rand(-0.22, 0.22),
+          r: rand(0.9, 2.1),
+          c: c,
+          a: rand(0.35, 0.8)
+        });
+      }
+    };
+
+    var resize = function () {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.round(W * DPR);
+      canvas.height = Math.round(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      makeParticles();
+      if (reduceMotion) drawFrame();
+    };
+
+    var drawFrame = function () {
+      ctx.clearRect(0, 0, W, H);
+
+      // links between particles
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        for (var j = i + 1; j < particles.length; j++) {
+          var q = particles[j];
+          var dx = p.x - q.x, dy = p.y - q.y;
+          var d2 = dx * dx + dy * dy;
+          if (d2 < LINK_DIST * LINK_DIST) {
+            var alpha = (1 - Math.sqrt(d2) / LINK_DIST) * 0.22;
+            ctx.strokeStyle = 'rgba(45, 212, 191, ' + alpha.toFixed(3) + ')';
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+
+        // link to cursor
+        if (pointer.active) {
+          var mdx = p.x - pointer.x, mdy = p.y - pointer.y;
+          var md2 = mdx * mdx + mdy * mdy;
+          if (md2 < MOUSE_DIST * MOUSE_DIST) {
+            var ma = (1 - Math.sqrt(md2) / MOUSE_DIST) * 0.38;
+            ctx.strokeStyle = 'rgba(251, 191, 36, ' + ma.toFixed(3) + ')';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // particles
+      for (var k = 0; k < particles.length; k++) {
+        var pt = particles[k];
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + pt.c[0] + ',' + pt.c[1] + ',' + pt.c[2] + ',' + pt.a.toFixed(3) + ')';
+        ctx.fill();
+      }
+    };
+
+    var stepParticles = function (ts) {
+      particleRaf = null;
+      // throttle to ~40fps to stay cheap
+      if (ts - lastFrame < 24) {
+        particleRaf = window.requestAnimationFrame(stepParticles);
+        return;
+      }
+      lastFrame = ts;
+
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        // gentle drift away from cursor
+        if (pointer.active) {
+          var dx = p.x - pointer.x, dy = p.y - pointer.y;
+          var d = Math.sqrt(dx * dx + dy * dy) || 1;
+          if (d < 110) {
+            var force = (110 - d) / 110 * 0.05;
+            p.x += (dx / d) * force;
+            p.y += (dy / d) * force;
+          }
+        }
+
+        if (p.x < -10) p.x = W + 10;
+        if (p.x > W + 10) p.x = -10;
+        if (p.y < -10) p.y = H + 10;
+        if (p.y > H + 10) p.y = -10;
+      }
+
+      drawFrame();
+
+      if (!document.hidden) {
+        particleRaf = window.requestAnimationFrame(stepParticles);
+      }
+    };
+
+    var startParticles = function () {
+      if (particleRaf === null) particleRaf = window.requestAnimationFrame(stepParticles);
+    };
+
+    resize();
+
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 150);
+    });
+
+    if (!reduceMotion) {
+      window.addEventListener('pointermove', function (e) {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      }, { passive: true });
+      window.addEventListener('pointerleave', function () { pointer.active = false; });
+      document.addEventListener('pointerleave', function () { pointer.active = false; });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          if (particleRaf !== null) { window.cancelAnimationFrame(particleRaf); particleRaf = null; }
+        } else {
+          lastFrame = 0;
+          startParticles();
+        }
+      });
+
+      startParticles();
+    }
+  }
+
+  /* ----------------------------------------------------------------------
+     8. FOOTER YEAR
      ---------------------------------------------------------------------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

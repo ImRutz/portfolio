@@ -25,6 +25,10 @@
   </svg>
 
   <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- scroll progress (terminal beam) -->
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-bar"></span></div>
 
   <!-- ============================== HEADER ============================== -->
   <header class="site-header">
@@ -281,6 +285,10 @@
     <span class="dim">[ SESSION_UPTIME: CONTINUOUS · NODE: RUTZ · LARAVEL ARTISAN TERMINAL ]</span>
     <span class="dim">© <span id="year">2026</span> Rutz · built with plain HTML, CSS &amp; JS</span>
   </footer>
+
+  <!-- CRT scanline overlay -->
+  <div class="crt" aria-hidden="true"></div>
+  <div class="crt-band" aria-hidden="true"></div>
 
   <script src="./script.js"></script>
 </body>
