@@ -845,15 +845,16 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
 /* ==========================================================================
    HERO IDENTITY PHOTO (Suisei portrait card — synced with profile banner)
    ========================================================================== */
-.hero-id { display: flex; align-items: flex-start; gap: 18px; }
+.hero-id { display: flex; align-items: flex-start; gap: 16px; }
 .hero-id .id-photo {
   flex: 0 0 auto;
-  width: 104px;
+  /* Big portrait card: capped at 156px so the RUTZ title still fits on one line. */
+  width: clamp(116px, 13vw, 156px);
   padding: 4px;
   background: #020707;
   border: 1px solid var(--amber-3);
-  border-radius: 9px;
-  box-shadow: 0 0 26px -8px rgba(125, 211, 252, 0.55);
+  border-radius: 11px;
+  box-shadow: 0 0 32px -8px rgba(125, 211, 252, 0.6);
   overflow: hidden;
 }
 .hero-id .id-photo img {
@@ -974,7 +975,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
   .win-path { font-size: 11px; }
   .hero { padding: 34px 0 28px; }
   .hero-id { gap: 12px; }
-  .hero-id .id-photo { width: 76px; padding: 3px; }
+  .hero-id .id-photo { width: clamp(84px, 26vw, 112px); padding: 3px; border-radius: 9px; }
   .hero-role { font-size: 13px; }
   .deck-block { padding: 16px 14px; }
   .deck-photo { max-width: 240px; }
