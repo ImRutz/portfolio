@@ -230,7 +230,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
 
 .hero-title {
   margin: 0;
-  font-size: clamp(72px, 12vw, 132px);
+  font-size: clamp(72px, 10.6vw, 122px);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: 0.06em;
@@ -848,12 +848,12 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
 .hero-id { display: flex; align-items: flex-start; gap: 16px; }
 .hero-id .id-photo {
   flex: 0 0 auto;
-  /* Big portrait card: capped at 156px so the RUTZ title still fits on one line. */
-  width: clamp(116px, 13vw, 156px);
+  /* Big portrait card: capped at 184px so the RUTZ title still fits on one line. */
+  width: clamp(132px, 14.5vw, 184px);
   padding: 4px;
   background: #020707;
   border: 1px solid var(--amber-3);
-  border-radius: 11px;
+  border-radius: 12px;
   box-shadow: 0 0 32px -8px rgba(125, 211, 252, 0.6);
   overflow: hidden;
 }
