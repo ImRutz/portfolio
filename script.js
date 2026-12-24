@@ -250,6 +250,12 @@
     };
 
     var printProjects = function () {
+      print('python-api — Task REST API with FastAPI + SQLite, 21 pytest tests (Python)', 'accent');
+      printHTML('  ' + link('https://github.com/ImRutz/python-api', 'github.com/ImRutz/python-api'));
+      print('');
+      print('python-toolkit — zero-dependency pytool CLI, 49 unittest tests (Python)', 'accent');
+      printHTML('  ' + link('https://github.com/ImRutz/python-toolkit', 'github.com/ImRutz/python-toolkit'));
+      print('');
       print('laravel-api — REST API for Articles & Article Categories (Laravel 8)', 'accent');
       printHTML('  ' + link('https://github.com/ImRutz/laravel-api', 'github.com/ImRutz/laravel-api'));
       print('');

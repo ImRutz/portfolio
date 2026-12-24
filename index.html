@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261225b" />
+  <link rel="stylesheet" href="./style.css?v=20261225c" />
 </head>
 <body>
 
@@ -104,7 +104,7 @@
           <div><dt>name</dt><dd class="white bold">Rutz</dd></div>
           <div><dt>location</dt><dd class="amber-light">Indonesia</dd></div>
           <div><dt>github</dt><dd><a class="teal" href="https://github.com/ImRutz" target="_blank" rel="noopener">github.com/ImRutz</a></dd></div>
-          <div><dt>projects</dt><dd><a class="teal" href="#projects">laravel-api</a> <span class="dim">|</span> <a class="teal" href="#projects">laravel-belajar</a></dd></div>
+          <div><dt>projects</dt><dd><a class="teal" href="#projects">python-api</a> <span class="dim">|</span> <a class="teal" href="#projects">python-toolkit</a> <span class="dim">|</span> <a class="teal" href="#projects">laravel-api</a> <span class="dim">|</span> <a class="teal" href="#projects">laravel-belajar</a></dd></div>
           <div><dt>socials</dt><dd><a class="amber-light" href="https://www.facebook.com/PravaneoDiaz/" target="_blank" rel="noopener">Facebook @PravaneoDiaz</a></dd></div>
           <div><dt>focus</dt><dd class="gold">Laravel · REST API · Backend Development</dd></div>
           <div><dt>stack</dt><dd class="amber-light">PHP, Laravel 8, Python 3, Rust, MySQL, Docker, Git, Postman, REST API, HTML, CSS, JavaScript</dd></div>
@@ -258,6 +258,93 @@
       <article class="project reveal">
         <div class="project-head">
           <div>
+            <h3 class="project-name"><span class="amber">▸</span> python-api</h3>
+            <p class="project-tag">Task REST API · FastAPI + SQLite</p>
+          </div>
+          <span class="badge badge-amber">FastAPI</span>
+        </div>
+        <p class="project-desc">
+          Task management REST API built with <strong>Python</strong>, <strong>FastAPI</strong> and <strong>SQLite</strong>
+          (standard library <code>sqlite3</code>, no ORM). Bearer-token auth, Pydantic v2 validation, filters, search,
+          pagination and statistics — covered by <strong>21 pytest tests</strong> and packaged with Docker.
+        </p>
+        <ul class="feature-list">
+          <li><span class="teal">✓</span> Full CRUD — <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code> under <code>/api/tasks</code></li>
+          <li><span class="teal">✓</span> Bearer-token auth checked in constant time; <code>/health</code> and Swagger UI at <code>/docs</code> stay public</li>
+          <li><span class="teal">✓</span> Filters by <code>status</code> and <code>priority</code>, full-text <code>q</code> search (wildcards escaped), <code>limit</code>/<code>offset</code> pagination</li>
+          <li><span class="teal">✓</span> Stats by status &amp; priority plus overdue count; layered app (<code>routers</code> → <code>crud</code> → <code>database</code>)</li>
+          <li><span class="teal">✓</span> 21 pytest tests on isolated temp databases; Dockerfile runs as a non-root user with a <code>/data</code> volume</li>
+        </ul>
+        <details class="endpoints">
+          <summary>▾ view endpoints</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><span class="m get">GET</span></td><td><code>/health</code></td><td>Service status and version (public)</td></tr>
+                <tr><td><span class="m get">GET</span></td><td><code>/api/tasks</code></td><td>List tasks (<code>?status=&amp;priority=&amp;q=&amp;limit=&amp;offset=</code>)</td></tr>
+                <tr><td><span class="m post">POST</span></td><td><code>/api/tasks</code></td><td>Create a task (<code>201</code>)</td></tr>
+                <tr><td><span class="m get">GET</span></td><td><code>/api/tasks/stats</code></td><td>Counts by status/priority + overdue</td></tr>
+                <tr><td><span class="m get">GET</span></td><td><code>/api/tasks/{id}</code></td><td>Get one task</td></tr>
+                <tr><td><span class="m put">PUT/PATCH</span></td><td><code>/api/tasks/{id}</code></td><td>Replace a task / update only provided fields</td></tr>
+                <tr><td><span class="m del">DELETE</span></td><td><code>/api/tasks/{id}</code></td><td>Delete a task (<code>204</code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <div class="project-foot">
+          <div class="tags"><span>python</span><span>fastapi</span><span>sqlite</span><span>rest-api</span><span>pytest</span><span>docker</span></div>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/ImRutz/python-api" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> view code</a>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-head">
+          <div>
+            <h3 class="project-name"><span class="teal">▸</span> python-toolkit</h3>
+            <p class="project-tag">pytool · Zero-dependency Python CLI</p>
+          </div>
+          <span class="badge badge-teal">Python 3</span>
+        </div>
+        <p class="project-desc">
+          A standard-library-only command-line toolbox. <code>pytool</code> packs seven everyday chores into one command —
+          file organizing, checksum verification, JSON ↔ CSV conversion, text statistics, directory trees and HTTP fetching —
+          with <strong>49 unittest tests</strong> and no third-party dependencies.
+        </p>
+        <div class="resource-grid">
+          <div><code>pytool organize</code><span>Sort files by type</span></div>
+          <div><code>pytool hash</code><span>Hash &amp; verify manifest</span></div>
+          <div><code>pytool stats</code><span>Text statistics</span></div>
+          <div><code>pytool tree</code><span>Directory tree</span></div>
+          <div><code>pytool json2csv</code><span>JSON → CSV</span></div>
+          <div><code>pytool csv2json</code><span>CSV → JSON</span></div>
+          <div><code>pytool fetch</code><span>HTTP GET</span></div>
+        </div>
+        <details class="endpoints">
+          <summary>▾ view commands</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Command</th><th>Highlights</th></tr></thead>
+              <tbody>
+                <tr><td><code>pytool organize DIR</code></td><td>Moves files into Images / Documents / Audio / Video / Archives / Code / Other; <code>--dry-run</code> previews, collisions get numbered suffixes</td></tr>
+                <tr><td><code>pytool hash FILE...</code></td><td>Streaming sha256 / sha1 / md5, sha256sum-compatible manifest output, <code>--check</code> verify (OK / FAILED / MISSING)</td></tr>
+                <tr><td><code>pytool stats FILE</code></td><td>Lines, words, characters, unique words and top-N frequency (Unicode-aware)</td></tr>
+                <tr><td><code>pytool tree DIR</code></td><td>Box-drawing tree with <code>--depth</code> limit and <code>--ascii</code> mode</td></tr>
+                <tr><td><code>pytool json2csv / csv2json</code></td><td>Column union of all keys, nested values as JSON, type inference with <code>--no-infer</code> opt-out, BOM-safe</td></tr>
+                <tr><td><code>pytool fetch URL</code></td><td>urllib GET with <code>--header</code>, <code>--timeout</code>, <code>--json</code> pretty-print; exit code 1 on HTTP errors</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <div class="project-foot">
+          <div class="tags"><span>python</span><span>cli</span><span>stdlib</span><span>automation</span><span>hashing</span><span>json-csv</span></div>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/ImRutz/python-toolkit" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> view code</a>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-head">
+          <div>
             <h3 class="project-name"><span class="amber">▸</span> laravel-api</h3>
             <p class="project-tag">REST API · Articles &amp; Article Categories</p>
           </div>
@@ -396,6 +483,6 @@
   <div class="crt" aria-hidden="true"></div>
   <div class="crt-band" aria-hidden="true"></div>
 
-  <script src="./script.js?v=20261225b"></script>
+  <script src="./script.js?v=20261225c"></script>
 </body>
 </html>

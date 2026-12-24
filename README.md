@@ -14,7 +14,7 @@ Theme: *Laravel Artisan Terminal* — a dark teal-obsidian canvas with sky-blue 
 | `02 / Tech Stack` | PHP 8, Laravel 8, Python 3, Rust, MySQL, Docker, Git, REST API, HTML5, CSS3, JavaScript |
 | `03 / Artisan Command Deck` | Hoshimachi Suisei mascot + `python` as daily driver + tool table (Python 3, Laravel 8, PHP 8, Rust, MySQL, Docker) |
 | `04 / AI Command Deck` | OpenCode agent card + agent table & cards: OpenCode (Daily Favorite), Claude (Design & UI), Gemini (Free & Research), Codex (Problem Solving) |
-| `05 / Projects` | `laravel-api` (Articles & Article Categories) and `laravel-belajar` (8 CRUD resources) + endpoint tables |
+| `05 / Projects` | `python-api` (FastAPI + SQLite task API, 21 pytest tests), `python-toolkit` (pytool zero-dependency CLI, 49 unittest tests), `laravel-api` (Articles & Article Categories) and `laravel-belajar` (8 CRUD resources) + endpoint/command tables |
 | `06 / Terminal` | Interactive terminal — try `help`, `whoami`, `ai`, `projects`, `stack`, `contact`, `banner`, `clear` |
 | `07 / Contact` | GitHub & Facebook |
 
