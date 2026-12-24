@@ -104,8 +104,8 @@
      ---------------------------------------------------------------------- */
   var typingEl = document.getElementById('typing');
   var commands = [
-    'php artisan serve --port=8000',
     'python3 -m uvicorn app:main --reload',
+    'php artisan serve --port=8000',
     'cargo build --release',
     'php artisan migrate --seed',
     'curl -X POST /api/artikel',
@@ -151,8 +151,8 @@
      ---------------------------------------------------------------------- */
   var bootEl = document.getElementById('boot');
   var bootLines = [
-    ['$ php -v', 'cmd'],
-    ['PHP 8.x (cli) · Laravel Artisan Terminal', 'accent'],
+    ['$ python3 --version', 'cmd'],
+    ['Python 3.x (cli) · Laravel Artisan Terminal', 'accent'],
     ['$ php artisan --version', 'cmd'],
     ['Laravel Framework 8.x', 'hl'],
     ['$ php artisan route:list --path=api', 'cmd'],
@@ -165,8 +165,8 @@
     ['HTTP/1.1 200 OK · application/json', 'accent'],
     ['$ php artisan test --parallel', 'cmd'],
     ['PASS  Tests: 24 passed', 'ok'],
-    ['$ python3 --version && cargo --version', 'cmd'],
-    ['Python 3.x · cargo 1.x — also in the toolbox', 'accent'],
+    ['$ cargo --version', 'cmd'],
+    ['cargo 1.x — also in the toolbox', 'accent'],
     ['$ opencode --daily', 'cmd'],
     ['OpenCode ready · Claude · Gemini · Codex on standby', 'accent'],
     ['$ echo $STATUS', 'cmd'],
@@ -301,7 +301,7 @@
           print('Rutz · Backend Developer · Indonesia', 'accent');
           print('focus          : Laravel · REST API · Backend Development', 'out');
           print('also           : Python 3 · Rust', 'out');
-          print('favorite_tool  : php artisan (daily driver)', 'out');
+          print('favorite_tool  : python (daily driver)', 'out');
           print('favorite_agent : OpenCode (daily driver)', 'out');
           break;
         case 'ls':

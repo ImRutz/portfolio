@@ -12,7 +12,7 @@ Tema *Laravel Artisan Terminal*: kanvas gelap teal-obsidian dengan aksen biru la
 | Hero | foto portrait Suisei, judul `RUTZ`, efek mengetik perintah artisan, panel `boot.log` (route list + test + OpenCode) |
 | `01 / About` | output `./whoami --profile` (termasuk `favorite_tool`, `toolkit_deck`, `favorite_agent`, `ai_command_deck`) |
 | `02 / Tech Stack` | PHP 8, Laravel 8, Python 3, Rust, MySQL, Docker, Git, REST API, HTML5, CSS3, JavaScript |
-| `03 / Artisan Command Deck` | mascot Hoshimachi Suisei + `php artisan` daily driver + tabel tool |
+| `03 / Artisan Command Deck` | mascot Hoshimachi Suisei + `python` sebagai daily driver + tabel tool (Python 3, Laravel 8, PHP 8, Rust, MySQL, Docker) |
 | `04 / AI Command Deck` | kartu OpenCode agent + tabel & kartu agen: OpenCode (Daily Favorite), Claude (Design & UI), Gemini (Free & Research), Codex (Problem Solving) |
 | `05 / Projects` | `laravel-api` (Artikel & Kategori Artikel) dan `laravel-belajar` (8 resource CRUD) + tabel endpoint |
 | `06 / Terminal` | terminal interaktif — coba `help`, `whoami`, `ai`, `projects`, `stack`, `contact`, `banner`, `clear` |
