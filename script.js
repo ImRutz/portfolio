@@ -5,7 +5,8 @@
 (function () {
   'use strict';
 
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Animations are always on (owner request) — the OS "reduce motion" flag is ignored.
+  var reduceMotion = false;
 
   /* ----------------------------------------------------------------------
      1. SCROLL REVEAL

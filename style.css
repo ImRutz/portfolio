@@ -872,16 +872,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
   .term-form .prompt { font-size: 11.5px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .pulse, .cursor, .win-dots .d { animation: none; }
-  .boot-panel::before, .terminal-box::before, .live-term::before, .project::before { animation: none; }
-  .crt { animation: none; }
-  .crt-band { display: none; }
-  #fx-canvas { opacity: 0.6; }
-  .tilt:not(.is-tilting) { transition: none; }
-}
+/* Animations always run — the prefers-reduced-motion media query is intentionally not used. */
 
 /* touch devices: no tilt/glow-follow, keep everything else */
 @media (hover: none) {
