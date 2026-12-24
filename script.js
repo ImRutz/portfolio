@@ -167,6 +167,8 @@
     ['PASS  Tests: 24 passed', 'ok'],
     ['$ python3 --version && cargo --version', 'cmd'],
     ['Python 3.x · cargo 1.x — also in the toolbox', 'accent'],
+    ['$ opencode --daily', 'cmd'],
+    ['OpenCode ready · Claude · Gemini · Codex on standby', 'accent'],
     ['$ echo $STATUS', 'cmd'],
     ['open to collaborate', 'hl'],
     ['> ready_', 'accent']
@@ -237,6 +239,7 @@
         ['whoami', 'profil singkat'],
         ['ls', 'lihat isi direktori'],
         ['stack', 'teknologi yang dipakai'],
+        ['ai', 'AI command deck (agent harian)'],
         ['projects', 'daftar project'],
         ['contact', 'cara menghubungi'],
         ['banner', 'cetak banner'],
@@ -258,6 +261,18 @@
       printHTML('GitHub   : ' + link('https://github.com/ImRutz', 'github.com/ImRutz'));
       printHTML('Facebook : ' + link('https://www.facebook.com/PravaneoDiaz/', 'facebook.com/PravaneoDiaz'));
       print('Lokasi   : Indonesia', 'out');
+    };
+
+    var printAI = function () {
+      print('AI COMMAND DECK — daily driver', 'accent');
+      [
+        ['DAILY FAVORITE', 'OpenCode', 'Daily coding workflow, repo edits & terminal tasks'],
+        ['DESIGN & UI', 'Claude', 'Interface design, layout crafting & architecture'],
+        ['FREE & RESEARCH', 'Gemini', 'Free multimodal model for fast research & synthesis'],
+        ['PROBLEM SOLVING', 'Codex', 'Code generation, debugging & algorithmic solving']
+      ].forEach(function (row) {
+        printHTML('<span class="k">' + row[0].padEnd(16) + '</span> <span class="white bold">' + row[1] + '</span> <span class="dim">— ' + row[2] + '</span>');
+      });
     };
 
     var printBanner = function () {
@@ -284,17 +299,24 @@
           break;
         case 'whoami':
           print('Rutz · Backend Developer · Indonesia', 'accent');
-          print('focus : Laravel · REST API · Backend Development', 'out');
-          print('also  : Python 3 · Rust', 'out');
+          print('focus          : Laravel · REST API · Backend Development', 'out');
+          print('also           : Python 3 · Rust', 'out');
+          print('favorite_tool  : php artisan (daily driver)', 'out');
+          print('favorite_agent : OpenCode (daily driver)', 'out');
           break;
         case 'ls':
         case 'ls -la':
-          print('about/   stack/   projects/   contact/   README.md', 'accent');
+          print('about/   stack/   artisan/   ai/   projects/   contact/   README.md', 'accent');
           break;
         case 'stack':
           print('PHP 8 · Laravel 8 · Python 3 · Rust', 'accent');
-          print('MySQL · Docker · Git · REST API', 'accent');
+          print('MySQL · Docker · Git · Postman · REST API', 'accent');
           print('HTML5 · CSS3 · JavaScript', 'accent');
+          break;
+        case 'ai':
+        case 'agents':
+        case 'opencode':
+          printAI();
           break;
         case 'projects':
         case 'project':
@@ -417,7 +439,7 @@
      ---------------------------------------------------------------------- */
   var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (finePointer && !reduceMotion) {
-    var tiltEls = document.querySelectorAll('.project, .stack-card');
+    var tiltEls = document.querySelectorAll('.project, .stack-card, .agent-card');
     var MAX_TILT = 4.5; // degrees
 
     tiltEls.forEach(function (card) {
@@ -470,9 +492,9 @@
       [45, 212, 191],   // teal
       [45, 212, 191],
       [94, 234, 212],   // teal-light
-      [251, 191, 36],   // amber
-      [251, 191, 36],
-      [253, 230, 138]   // amber-light
+      [125, 211, 252],  // sky-300
+      [125, 211, 252],
+      [186, 230, 253]   // sky-200
     ];
 
     var rand = function (min, max) { return min + Math.random() * (max - min); };
@@ -534,7 +556,7 @@
           var md2 = mdx * mdx + mdy * mdy;
           if (md2 < MOUSE_DIST * MOUSE_DIST) {
             var ma = (1 - Math.sqrt(md2) / MOUSE_DIST) * 0.38;
-            ctx.strokeStyle = 'rgba(251, 191, 36, ' + ma.toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(125, 211, 252, ' + ma.toFixed(3) + ')';
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
