@@ -250,6 +250,9 @@
     };
 
     var printProjects = function () {
+      print('rust-dupfind — zero-dependency duplicate file finder CLI, 34 tests (Rust)', 'accent');
+      printHTML('  ' + link('https://github.com/ImRutz/rust-dupfind', 'github.com/ImRutz/rust-dupfind'));
+      print('');
       print('python-api — Task REST API with FastAPI + SQLite, 21 pytest tests (Python)', 'accent');
       printHTML('  ' + link('https://github.com/ImRutz/python-api', 'github.com/ImRutz/python-api'));
       print('');

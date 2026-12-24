@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261225c" />
+  <link rel="stylesheet" href="./style.css?v=20261225d" />
 </head>
 <body>
 
@@ -104,7 +104,7 @@
           <div><dt>name</dt><dd class="white bold">Rutz</dd></div>
           <div><dt>location</dt><dd class="amber-light">Indonesia</dd></div>
           <div><dt>github</dt><dd><a class="teal" href="https://github.com/ImRutz" target="_blank" rel="noopener">github.com/ImRutz</a></dd></div>
-          <div><dt>projects</dt><dd><a class="teal" href="#projects">python-api</a> <span class="dim">|</span> <a class="teal" href="#projects">python-toolkit</a> <span class="dim">|</span> <a class="teal" href="#projects">laravel-api</a> <span class="dim">|</span> <a class="teal" href="#projects">laravel-belajar</a></dd></div>
+          <div><dt>projects</dt><dd><a class="teal" href="#projects">rust-dupfind</a> <span class="dim">|</span> <a class="teal" href="#projects">python-api</a> <span class="dim">|</span> <a class="teal" href="#projects">python-toolkit</a> <span class="dim">|</span> <a class="teal" href="#projects">laravel-api</a> <span class="dim">|</span> <a class="teal" href="#projects">laravel-belajar</a></dd></div>
           <div><dt>socials</dt><dd><a class="amber-light" href="https://www.facebook.com/PravaneoDiaz/" target="_blank" rel="noopener">Facebook @PravaneoDiaz</a></dd></div>
           <div><dt>focus</dt><dd class="gold">Laravel · REST API · Backend Development</dd></div>
           <div><dt>stack</dt><dd class="amber-light">PHP, Laravel 8, Python 3, Rust, MySQL, Docker, Git, Postman, REST API, HTML, CSS, JavaScript</dd></div>
@@ -254,6 +254,49 @@
     <!-- ============================== PROJECTS ============================== -->
     <section id="projects" class="section reveal">
       <h2 class="section-title"><span class="num">05 /</span> PROJECTS</h2>
+
+      <article class="project reveal">
+        <div class="project-head">
+          <div>
+            <h3 class="project-name"><span class="rust">▸</span> rust-dupfind</h3>
+            <p class="project-tag">dupfind · Zero-dependency duplicate file finder</p>
+          </div>
+          <span class="badge badge-rust">Rust</span>
+        </div>
+        <p class="project-desc">
+          A single small <strong>Rust</strong> binary that finds byte-for-byte duplicate files on your disk and shows how much
+          space the extra copies waste. Built with the standard library only — no crates.io dependencies, a ~340 KB release
+          binary, and <strong>34 tests</strong> (unit + end-to-end).
+        </p>
+        <ul class="feature-list">
+          <li><span class="teal">✓</span> Cheap-first pipeline — exact size buckets, then streaming <strong>FNV-1a 64-bit</strong> hashes, then a byte-by-byte verification pass so collisions never cause false matches</li>
+          <li><span class="teal">✓</span> Constant memory — files are hashed and compared in 64 KB chunks; large files stream straight from disk</li>
+          <li><span class="teal">✓</span> Safe cleanup — <code>--delete</code> keeps the first file of each group, asks <code>y/N</code> before removing anything, <code>--yes</code> skips the prompt</li>
+          <li><span class="teal">✓</span> Filters &amp; scope — <code>--min-size 10K</code>, repeatable <code>--exclude</code>, hidden files behind <code>--all</code>; symlinks are not followed and Windows <code>\\?\</code> paths are cleaned up</li>
+          <li><span class="teal">✓</span> Human report or <code>--json</code> for scripts; deterministic ordering; exit codes <code>0</code> / <code>1</code> / <code>2</code></li>
+        </ul>
+        <details class="endpoints">
+          <summary>▾ view CLI options</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Option</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>&lt;PATH&gt;...</code></td><td>Files or directories to scan (default: current directory)</td></tr>
+                <tr><td><code>-m, --min-size &lt;SIZE&gt;</code></td><td>Ignore files smaller than SIZE — default <code>1</code>, accepts <code>10K</code>, <code>1.5M</code>, <code>2G</code></td></tr>
+                <tr><td><code>-x, --exclude &lt;NAME&gt;</code></td><td>Skip files or folders by exact name (repeatable)</td></tr>
+                <tr><td><code>-a, --all</code></td><td>Include hidden (dot-prefixed) files and folders</td></tr>
+                <tr><td><code>--json</code></td><td>Print one machine-readable JSON object with groups, summary and deleted paths</td></tr>
+                <tr><td><code>-d, --delete</code></td><td>Remove the extra copies, keeping the first path of each group</td></tr>
+                <tr><td><code>-y, --yes</code></td><td>Skip the deletion confirmation prompt</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <div class="project-foot">
+          <div class="tags"><span>rust</span><span>cli</span><span>duplicate-files</span><span>fnv1a</span><span>zero-dependencies</span><span>file-tools</span></div>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/ImRutz/rust-dupfind" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> view code</a>
+        </div>
+      </article>
 
       <article class="project reveal">
         <div class="project-head">
@@ -483,6 +526,6 @@
   <div class="crt" aria-hidden="true"></div>
   <div class="crt-band" aria-hidden="true"></div>
 
-  <script src="./script.js?v=20261225c"></script>
+  <script src="./script.js?v=20261225d"></script>
 </body>
 </html>
