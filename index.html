@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rutz — Laravel, PHP, Python &amp; Rust Developer</title>
-  <meta name="description" content="Portfolio Rutz — Backend Developer. Laravel 8, PHP, Python 3, Rust, MySQL, Docker. REST API untuk artikel, berita, galeri, dan pengumuman." />
+  <meta name="description" content="Rutz's portfolio — Backend Developer. Laravel 8, PHP, Python 3, Rust, MySQL, Docker. REST APIs for articles, news, galleries, and announcements." />
   <meta name="theme-color" content="#04110f" />
   <meta property="og:title" content="Rutz — Laravel, PHP, Python &amp; Rust Developer" />
   <meta property="og:description" content="Backend Developer · Laravel, PHP, Python &amp; Rust. Building REST APIs, one endpoint at a time." />
@@ -37,7 +37,7 @@
       <span class="win-path">rutz@imrutz:~/portfolio</span>
       <span class="win-status"><span class="pulse"></span>online</span>
     </div>
-    <nav class="nav" aria-label="Navigasi utama">
+    <nav class="nav" aria-label="Main navigation">
       <a href="#about"><span class="dim">./</span>about</a>
       <a href="#stack"><span class="dim">./</span>stack</a>
       <a href="#artisan"><span class="dim">./</span>artisan</a>
@@ -64,10 +64,10 @@
           </div>
         </div>
         <p class="hero-desc">
-          Backend Developer asal Indonesia. Membangun REST API dengan <strong>Laravel 8</strong>, <strong>MySQL</strong>, dan <strong>Docker</strong> —
-          satu endpoint setiap kali. Fokus pada struktur rapi: controller resource, model Eloquent, migration dengan foreign key.
-          Juga menulis <strong>Python</strong> untuk scripts &amp; automation, dan <strong>Rust</strong> untuk CLI serta systems tooling.
-          Alur kerja harian: <strong>python</strong> untuk scripting &amp; automation, <strong>php artisan</strong> untuk backend, dan <strong>OpenCode</strong> sebagai AI coding agent.
+          Backend Developer from Indonesia. Building REST APIs with <strong>Laravel 8</strong>, <strong>MySQL</strong>, and <strong>Docker</strong> —
+          one endpoint at a time. Focused on clean structure: resource controllers, Eloquent models, migrations with foreign keys.
+          Also writes <strong>Python</strong> for scripts &amp; automation, and <strong>Rust</strong> for CLI and systems tooling.
+          Daily workflow: <strong>python</strong> for scripting &amp; automation, <strong>php artisan</strong> for backend, and <strong>OpenCode</strong> as the AI coding agent.
         </p>
 
         <div class="hero-cmd" aria-live="polite">
@@ -76,7 +76,7 @@
         </div>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects"><svg class="ic"><use href="#i-arrow"/></svg> lihat projects</a>
+          <a class="btn btn-primary" href="#projects"><svg class="ic"><use href="#i-arrow"/></svg> view projects</a>
           <a class="btn btn-ghost" href="https://github.com/ImRutz" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> GitHub</a>
           <a class="btn btn-ghost" href="https://www.facebook.com/PravaneoDiaz/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-facebook"/></svg> Facebook</a>
         </div>
@@ -180,7 +180,7 @@
         </div>
         <div class="deck-info">
           <h3 class="deck-heading">Favourite Daily Tool: <code>python</code></h3>
-          <p class="deck-desc">Pintu utama alur kerja harian: scripting, automation, dan prototyping API dengan Python — dari skrip kecil sampai tooling backend ringan.</p>
+          <p class="deck-desc">Daily-driver entry point for everyday work: scripting, automation, and API prototyping in Python — from small scripts to lightweight backend tooling.</p>
           <p class="deck-meta"><code>mode: daily_driver</code> · <code>role: scripting_automation</code> · <code>status: ACTIVE</code></p>
           <div class="table-wrap deck-table">
             <table>
@@ -212,7 +212,7 @@
         </div>
         <div class="deck-info">
           <h3 class="deck-heading">Favourite Daily AI Agent: <code>OpenCode</code></h3>
-          <p class="deck-desc">Agen AI harian utama untuk alur kerja coding sehari-hari: baca repo, ubah kode, refactor, debugging, dan riset teknologi langsung dari terminal.</p>
+          <p class="deck-desc">Main daily AI agent for everyday coding work: read repos, edit code, refactor, debug, and research tech directly from the terminal.</p>
           <p class="deck-meta"><code>mode: daily_driver</code> · <code>role: ai_coding</code> · <code>status: ACTIVE</code></p>
           <div class="table-wrap deck-table">
             <table>
@@ -259,39 +259,39 @@
         <div class="project-head">
           <div>
             <h3 class="project-name"><span class="amber">▸</span> laravel-api</h3>
-            <p class="project-tag">REST API · Artikel &amp; Kategori Artikel</p>
+            <p class="project-tag">REST API · Articles &amp; Article Categories</p>
           </div>
           <span class="badge badge-amber">Laravel 8</span>
         </div>
         <p class="project-desc">
-          REST API untuk mengelola <strong>artikel</strong> dan <strong>kategori artikel</strong>. Setiap resource memakai
-          <code>Route::apiResource</code>, jadi endpoint CRUD (index, store, show, update, destroy) langsung tersedia.
+          REST API for managing <strong>articles</strong> and <strong>article categories</strong>. Each resource uses
+          <code>Route::apiResource</code>, so the CRUD endpoints (index, store, show, update, destroy) are available out of the box.
         </p>
         <ul class="feature-list">
-          <li><span class="teal">✓</span> CRUD Artikel — <code>ArtikelAPIController</code> (<code>GET</code>, <code>POST</code>, <code>PUT/PATCH</code>, <code>DELETE</code>)</li>
-          <li><span class="teal">✓</span> Kategori Artikel — <code>KategoriArtikelAPIController</code>, model, dan migration</li>
-          <li><span class="teal">✓</span> Autentikasi API — endpoint <code>GET /api/user</code> dengan middleware <code>auth:api</code></li>
-          <li><span class="teal">✓</span> Migration siap pakai (artikel, kategori_artikel, foreign key)</li>
+          <li><span class="teal">✓</span> Article CRUD — <code>ArtikelAPIController</code> (<code>GET</code>, <code>POST</code>, <code>PUT/PATCH</code>, <code>DELETE</code>)</li>
+          <li><span class="teal">✓</span> Article Categories — <code>KategoriArtikelAPIController</code>, model, and migration</li>
+          <li><span class="teal">✓</span> API Authentication — <code>GET /api/user</code> endpoint with <code>auth:api</code> middleware</li>
+          <li><span class="teal">✓</span> Ready-to-use migrations (artikel, kategori_artikel, foreign keys)</li>
         </ul>
         <details class="endpoints">
-          <summary>▾ lihat endpoint</summary>
+          <summary>▾ view endpoints</summary>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Method</th><th>Endpoint</th><th>Keterangan</th></tr></thead>
+              <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
               <tbody>
-                <tr><td><span class="m get">GET</span></td><td><code>/api/artikel</code></td><td>Daftar semua artikel</td></tr>
-                <tr><td><span class="m post">POST</span></td><td><code>/api/artikel</code></td><td>Buat artikel baru</td></tr>
-                <tr><td><span class="m get">GET</span></td><td><code>/api/artikel/{id}</code></td><td>Detail artikel</td></tr>
-                <tr><td><span class="m put">PUT/PATCH</span></td><td><code>/api/artikel/{id}</code></td><td>Ubah artikel</td></tr>
-                <tr><td><span class="m del">DELETE</span></td><td><code>/api/artikel/{id}</code></td><td>Hapus artikel</td></tr>
-                <tr><td><span class="m get">GET</span></td><td><code>/api/user</code></td><td>Data user yang login (butuh token <code>auth:api</code>)</td></tr>
+                <tr><td><span class="m get">GET</span></td><td><code>/api/artikel</code></td><td>List all articles</td></tr>
+                <tr><td><span class="m post">POST</span></td><td><code>/api/artikel</code></td><td>Create a new article</td></tr>
+                <tr><td><span class="m get">GET</span></td><td><code>/api/artikel/{id}</code></td><td>Article detail</td></tr>
+                <tr><td><span class="m put">PUT/PATCH</span></td><td><code>/api/artikel/{id}</code></td><td>Update an article</td></tr>
+                <tr><td><span class="m del">DELETE</span></td><td><code>/api/artikel/{id}</code></td><td>Delete an article</td></tr>
+                <tr><td><span class="m get">GET</span></td><td><code>/api/user</code></td><td>Logged-in user data (requires an <code>auth:api</code> token)</td></tr>
               </tbody>
             </table>
           </div>
         </details>
         <div class="project-foot">
           <div class="tags"><span>laravel</span><span>laravel8</span><span>php</span><span>rest-api</span><span>api-resource</span></div>
-          <a class="btn btn-ghost btn-sm" href="https://github.com/ImRutz/laravel-api" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> lihat kode</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/ImRutz/laravel-api" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> view code</a>
         </div>
       </article>
 
@@ -304,42 +304,42 @@
           <span class="badge badge-teal">Laravel 8</span>
         </div>
         <p class="project-desc">
-          Proyek latihan membangun REST API dengan <strong>Laravel 8</strong>. Terdapat <strong>8 resource</strong> yang masing-masing
-          punya controller, model, migration, dan endpoint CRUD via <code>Route::apiResource</code>.
+          Practice project for building REST APIs with <strong>Laravel 8</strong>. Includes <strong>8 resources</strong>, each with
+          its own controller, model, migration, and CRUD endpoints via <code>Route::apiResource</code>.
         </p>
         <div class="resource-grid">
-          <div><code>/api/artikel</code><span>Artikel</span></div>
-          <div><code>/api/kategoriartikel</code><span>Kategori Artikel</span></div>
-          <div><code>/api/berita</code><span>Berita</span></div>
-          <div><code>/api/kategoriberita</code><span>Kategori Berita</span></div>
-          <div><code>/api/galeri</code><span>Galeri</span></div>
-          <div><code>/api/kategorigaleri</code><span>Kategori Galeri</span></div>
-          <div><code>/api/pengumuman</code><span>Pengumuman</span></div>
-          <div><code>/api/kategoripengumuman</code><span>Kategori Pengumuman</span></div>
+          <div><code>/api/artikel</code><span>Articles</span></div>
+          <div><code>/api/kategoriartikel</code><span>Article Categories</span></div>
+          <div><code>/api/berita</code><span>News</span></div>
+          <div><code>/api/kategoriberita</code><span>News Categories</span></div>
+          <div><code>/api/galeri</code><span>Gallery</span></div>
+          <div><code>/api/kategorigaleri</code><span>Gallery Categories</span></div>
+          <div><code>/api/pengumuman</code><span>Announcements</span></div>
+          <div><code>/api/kategoripengumuman</code><span>Announcement Categories</span></div>
         </div>
         <details class="endpoints">
-          <summary>▾ lihat endpoint CRUD</summary>
+          <summary>▾ view CRUD endpoints</summary>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Method</th><th>Endpoint</th><th>Keterangan</th></tr></thead>
+              <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
               <tbody>
-                <tr><td><span class="m get">GET</span></td><td><code>/{resource}</code></td><td>Daftar data</td></tr>
-                <tr><td><span class="m post">POST</span></td><td><code>/{resource}</code></td><td>Tambah data</td></tr>
-                <tr><td><span class="m get">GET</span></td><td><code>/{resource}/{id}</code></td><td>Detail data</td></tr>
-                <tr><td><span class="m put">PUT/PATCH</span></td><td><code>/{resource}/{id}</code></td><td>Ubah data</td></tr>
-                <tr><td><span class="m del">DELETE</span></td><td><code>/{resource}/{id}</code></td><td>Hapus data</td></tr>
+                <tr><td><span class="m get">GET</span></td><td><code>/{resource}</code></td><td>List records</td></tr>
+                <tr><td><span class="m post">POST</span></td><td><code>/{resource}</code></td><td>Create a record</td></tr>
+                <tr><td><span class="m get">GET</span></td><td><code>/{resource}/{id}</code></td><td>Record detail</td></tr>
+                <tr><td><span class="m put">PUT/PATCH</span></td><td><code>/{resource}/{id}</code></td><td>Update a record</td></tr>
+                <tr><td><span class="m del">DELETE</span></td><td><code>/{resource}/{id}</code></td><td>Delete a record</td></tr>
               </tbody>
             </table>
           </div>
         </details>
         <div class="project-foot">
           <div class="tags"><span>laravel</span><span>laravel8</span><span>php</span><span>rest-api</span><span>crud</span></div>
-          <a class="btn btn-ghost btn-sm" href="https://github.com/ImRutz/laravel-belajar" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> lihat kode</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/ImRutz/laravel-belajar" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> view code</a>
         </div>
       </article>
 
       <p class="more-repos">
-        <span class="dim">&gt;</span> semua repository ada di
+        <span class="dim">&gt;</span> all repositories at
         <a class="teal" href="https://github.com/ImRutz?tab=repositories" target="_blank" rel="noopener">github.com/ImRutz?tab=repositories</a>
       </p>
     </section>
@@ -350,12 +350,12 @@
       <div class="panel live-term">
         <div class="panel-head">
           <span class="panel-title">rutz@imrutz: ~</span>
-          <span class="panel-meta">ketik <code>help</code> untuk daftar perintah</span>
+          <span class="panel-meta">type <code>help</code> for the command list</span>
         </div>
         <div class="term-output" id="term-out" aria-live="polite"></div>
         <form class="term-form" id="term-form" autocomplete="off">
           <label class="prompt" for="term-in">rutz@imrutz:~$</label>
-          <input id="term-in" class="term-input" type="text" spellcheck="false" autocapitalize="off" placeholder="help" aria-label="Perintah terminal" />
+          <input id="term-in" class="term-input" type="text" spellcheck="false" autocapitalize="off" placeholder="help" aria-label="Terminal command" />
         </form>
       </div>
     </section>

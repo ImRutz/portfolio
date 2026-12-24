@@ -233,34 +233,34 @@
     };
 
     var printHelp = function () {
-      print('Perintah yang tersedia:', 'accent');
+      print('Available commands:', 'accent');
       [
-        ['help', 'tampilkan daftar perintah ini'],
-        ['whoami', 'profil singkat'],
-        ['ls', 'lihat isi direktori'],
-        ['stack', 'teknologi yang dipakai'],
-        ['ai', 'AI command deck (agent harian)'],
-        ['projects', 'daftar project'],
-        ['contact', 'cara menghubungi'],
-        ['banner', 'cetak banner'],
-        ['clear', 'bersihkan layar']
+        ['help', 'show this list of commands'],
+        ['whoami', 'short profile'],
+        ['ls', 'list directory contents'],
+        ['stack', 'technologies in use'],
+        ['ai', 'AI command deck (daily agent)'],
+        ['projects', 'list projects'],
+        ['contact', 'how to reach me'],
+        ['banner', 'print banner'],
+        ['clear', 'clear the screen']
       ].forEach(function (row) {
         printHTML('<span class="k">' + row[0].padEnd(10) + '</span> ' + row[1]);
       });
     };
 
     var printProjects = function () {
-      print('laravel-api — REST API Artikel & Kategori Artikel (Laravel 8)', 'accent');
+      print('laravel-api — REST API for Articles & Article Categories (Laravel 8)', 'accent');
       printHTML('  ' + link('https://github.com/ImRutz/laravel-api', 'github.com/ImRutz/laravel-api'));
       print('');
-      print('laravel-belajar — REST API 8 resource CRUD (Laravel 8)', 'accent');
+      print('laravel-belajar — REST API with 8 CRUD resources (Laravel 8)', 'accent');
       printHTML('  ' + link('https://github.com/ImRutz/laravel-belajar', 'github.com/ImRutz/laravel-belajar'));
     };
 
     var printContact = function () {
       printHTML('GitHub   : ' + link('https://github.com/ImRutz', 'github.com/ImRutz'));
       printHTML('Facebook : ' + link('https://www.facebook.com/PravaneoDiaz/', 'facebook.com/PravaneoDiaz'));
-      print('Lokasi   : Indonesia', 'out');
+      print('Location : Indonesia', 'out');
     };
 
     var printAI = function () {
@@ -339,15 +339,15 @@
           print(parts.slice(1).join(' '), 'out');
           break;
         case 'exit':
-          print('logout — sampai jumpa 👋', 'muted');
+          print('logout — see you later 👋', 'muted');
           break;
         default:
-          print('command not found: ' + name + ' — ketik "help"', 'warn');
+          print('command not found: ' + name + ' — type "help"', 'warn');
       }
     };
 
     print('Rutz Artisan Terminal — v1.0', 'accent');
-    printHTML('Ketik <span class="k">help</span> untuk daftar perintah yang tersedia.', 'muted');
+    printHTML('Type <span class="k">help</span> for the list of available commands.', 'muted');
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();

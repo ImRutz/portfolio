@@ -1,48 +1,48 @@
 # Rutz — Portfolio
 
-Website portfolio statis milik **Rutz** — Laravel, PHP, Python & Rust Backend Developer.
-Tema *Laravel Artisan Terminal*: kanvas gelap teal-obsidian dengan aksen biru langit (sky-blue) + teal, tanpa framework dan tanpa build step. Konten disinkronkan dengan profile README GitHub `ImRutz/ImRutz`.
+Static portfolio website for **Rutz** — Laravel, PHP, Python & Rust Backend Developer.
+Theme: *Laravel Artisan Terminal* — a dark teal-obsidian canvas with sky-blue + teal accents, no frameworks and no build step. Content is synced with the `ImRutz/ImRutz` GitHub profile README.
 
 **Live:** https://imrutz.github.io/portfolio/
 
-## Isi
+## Sections
 
-| Bagian | Keterangan |
+| Section | Description |
 | --- | --- |
-| Hero | foto portrait Suisei, judul `RUTZ`, efek mengetik perintah artisan, panel `boot.log` (route list + test + OpenCode) |
-| `01 / About` | output `./whoami --profile` (termasuk `favorite_tool`, `toolkit_deck`, `favorite_agent`, `ai_command_deck`) |
+| Hero | Suisei portrait photo, `RUTZ` title, typing effect with artisan commands, `boot.log` panel (route list + tests + OpenCode) |
+| `01 / About` | `./whoami --profile` output (including `favorite_tool`, `toolkit_deck`, `favorite_agent`, `ai_command_deck`) |
 | `02 / Tech Stack` | PHP 8, Laravel 8, Python 3, Rust, MySQL, Docker, Git, REST API, HTML5, CSS3, JavaScript |
-| `03 / Artisan Command Deck` | mascot Hoshimachi Suisei + `python` sebagai daily driver + tabel tool (Python 3, Laravel 8, PHP 8, Rust, MySQL, Docker) |
-| `04 / AI Command Deck` | kartu OpenCode agent + tabel & kartu agen: OpenCode (Daily Favorite), Claude (Design & UI), Gemini (Free & Research), Codex (Problem Solving) |
-| `05 / Projects` | `laravel-api` (Artikel & Kategori Artikel) dan `laravel-belajar` (8 resource CRUD) + tabel endpoint |
-| `06 / Terminal` | terminal interaktif — coba `help`, `whoami`, `ai`, `projects`, `stack`, `contact`, `banner`, `clear` |
+| `03 / Artisan Command Deck` | Hoshimachi Suisei mascot + `python` as daily driver + tool table (Python 3, Laravel 8, PHP 8, Rust, MySQL, Docker) |
+| `04 / AI Command Deck` | OpenCode agent card + agent table & cards: OpenCode (Daily Favorite), Claude (Design & UI), Gemini (Free & Research), Codex (Problem Solving) |
+| `05 / Projects` | `laravel-api` (Articles & Article Categories) and `laravel-belajar` (8 CRUD resources) + endpoint tables |
+| `06 / Terminal` | Interactive terminal — try `help`, `whoami`, `ai`, `projects`, `stack`, `contact`, `banner`, `clear` |
 | `07 / Contact` | GitHub & Facebook |
 
-## Struktur
+## Structure
 
 ```
-index.html          # seluruh markup
-style.css           # tema + layout responsif
-script.js           # scroll reveal, efek ketik, boot log, terminal interaktif
+index.html          # all markup
+style.css           # theme + responsive layout
+script.js           # scroll reveal, typing effect, boot log, interactive terminal
 assets/
 ├── favicon.svg
-├── portraits/      # hero-portrait.jpg, suisei-mascot.jpg, opencode-agent.jpg (sama dengan profile README)
-└── stack/          # ikon tech stack (php, laravel, python, rust, mysql, docker, git, rest, html5, css3, javascript)
+├── portraits/      # hero-portrait.jpg, suisei-mascot.jpg, opencode-agent.jpg (same as profile README)
+└── stack/          # tech stack icons (php, laravel, python, rust, mysql, docker, git, rest, html5, css3, javascript)
 ```
 
-## Menjalankan lokal
+## Run locally
 
-Cukup buka `index.html` di browser, atau jalankan server statis:
+Just open `index.html` in a browser, or serve it with a static server:
 
 ```bash
 python -m http.server 8080
-# lalu buka http://localhost:8080
+# then open http://localhost:8080
 ```
 
 ## Deploy
 
-Push ke branch `main` → GitHub Pages otomatis menyajikan dari root repo.
+Push to the `main` branch → GitHub Pages serves the site from the repo root automatically.
 
-## Kredit ikon
+## Icon credits
 
-Ikon `php.svg`, `html5.svg`, `css3.svg`, `javascript.svg` berasal dari koleksi [skillicons](https://github.com/tandpfun/skill-icons) (lihat `assets/stack/LICENSE`).
+The `php.svg`, `html5.svg`, `css3.svg`, and `javascript.svg` icons come from the [skillicons](https://github.com/tandpfun/skill-icons) collection (see `assets/stack/LICENSE`).
