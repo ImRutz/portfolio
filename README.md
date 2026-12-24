@@ -11,7 +11,7 @@ Tema *Laravel Artisan Terminal*: kanvas gelap teal-obsidian dengan aksen amber +
 | --- | --- |
 | Hero | judul `RUTZ`, efek mengetik perintah artisan, panel `boot.log` (route list + test) |
 | `01 / About` | output `./whoami --profile` |
-| `02 / Tech Stack` | PHP 8, Laravel 8, MySQL, Docker, Git, REST API, HTML5, CSS3, JavaScript |
+| `02 / Tech Stack` | PHP 8, Laravel 8, Python 3, Rust, MySQL, Docker, Git, REST API, HTML5, CSS3, JavaScript |
 | `03 / Projects` | `laravel-api` (Artikel & Kategori Artikel) dan `laravel-belajar` (8 resource CRUD) + tabel endpoint |
 | `04 / Terminal` | terminal interaktif — coba `help`, `whoami`, `projects`, `stack`, `contact`, `banner`, `clear` |
 | `05 / Contact` | GitHub & Facebook |
@@ -24,7 +24,7 @@ style.css           # tema + layout responsif
 script.js           # scroll reveal, efek ketik, boot log, terminal interaktif
 assets/
 ├── favicon.svg
-└── stack/          # ikon tech stack (php, laravel, mysql, docker, git, rest, html5, css3, javascript)
+└── stack/          # ikon tech stack (php, laravel, python, rust, mysql, docker, git, rest, html5, css3, javascript)
 ```
 
 ## Menjalankan lokal

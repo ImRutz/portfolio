@@ -105,6 +105,8 @@
   var typingEl = document.getElementById('typing');
   var commands = [
     'php artisan serve --port=8000',
+    'python3 -m uvicorn app:main --reload',
+    'cargo build --release',
     'php artisan migrate --seed',
     'curl -X POST /api/artikel',
     'php artisan route:list --path=api',
@@ -163,6 +165,8 @@
     ['HTTP/1.1 200 OK · application/json', 'accent'],
     ['$ php artisan test --parallel', 'cmd'],
     ['PASS  Tests: 24 passed', 'ok'],
+    ['$ python3 --version && cargo --version', 'cmd'],
+    ['Python 3.x · cargo 1.x — also in the toolbox', 'accent'],
     ['$ echo $STATUS', 'cmd'],
     ['open to collaborate', 'hl'],
     ['> ready_', 'accent']
@@ -281,14 +285,16 @@
         case 'whoami':
           print('Rutz · Backend Developer · Indonesia', 'accent');
           print('focus : Laravel · REST API · Backend Development', 'out');
+          print('also  : Python 3 · Rust', 'out');
           break;
         case 'ls':
         case 'ls -la':
           print('about/   stack/   projects/   contact/   README.md', 'accent');
           break;
         case 'stack':
-          print('PHP 8 · Laravel 8 · MySQL · Docker · Git', 'accent');
-          print('REST API · HTML5 · CSS3 · JavaScript', 'accent');
+          print('PHP 8 · Laravel 8 · Python 3 · Rust', 'accent');
+          print('MySQL · Docker · Git · REST API', 'accent');
+          print('HTML5 · CSS3 · JavaScript', 'accent');
           break;
         case 'projects':
         case 'project':
