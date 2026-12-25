@@ -158,6 +158,11 @@
   "<span class=\"num\">07 /</span> CONNECT &amp; SOCIALS": "<span class=\"num\">07 /</span> KONTAK &amp; SOSIAL",
   "<span class=\"teal\">$</span> <span class=\"dim\">location:</span> Indonesia <span class=\"dim\">·</span> <span class=\"dim\">status:</span> <span class=\"green\">open to collaborate</span>": "<span class=\"teal\">$</span> <span class=\"dim\">lokasi:</span> Indonesia <span class=\"dim\">·</span> <span class=\"dim\">status:</span> <span class=\"green\">terbuka untuk kolaborasi</span>",
   "<span class=\"dim\">&gt;</span> all repositories at <a class=\"teal\" href=\"https://github.com/ImRutz?tab=repositories\" target=\"_blank\" rel=\"noopener\">github.com/ImRutz?tab=repositories</a>": "<span class=\"dim\">&gt;</span> semua repositori di <a class=\"teal\" href=\"https://github.com/ImRutz?tab=repositories\" target=\"_blank\" rel=\"noopener\">github.com/ImRutz?tab=repositories</a>",
-  "<span class=\"dim\">[ SESSION_UPTIME: CONTINUOUS · NODE: RUTZ · LARAVEL ARTISAN TERMINAL ]</span> <span class=\"dim\">© <span id=\"year\">2026</span> Rutz · built with plain HTML, CSS &amp; JS</span>": "<span class=\"dim\">[ SESSION_UPTIME: CONTINUOUS · NODE: RUTZ · LARAVEL ARTISAN TERMINAL ]</span> <span class=\"dim\">© <span id=\"year\">2026</span> Rutz · dibangun dengan HTML, CSS &amp; JS murni</span>"
+  "<span class=\"dim\">[ SESSION_UPTIME: CONTINUOUS · NODE: RUTZ · LARAVEL ARTISAN TERMINAL ]</span> <span class=\"dim\">© <span id=\"year\">2026</span> Rutz · built with plain HTML, CSS &amp; JS</span>": "<span class=\"dim\">[ SESSION_UPTIME: CONTINUOUS · NODE: RUTZ · LARAVEL ARTISAN TERMINAL ]</span> <span class=\"dim\">© <span id=\"year\">2026</span> Rutz · dibangun dengan HTML, CSS &amp; JS murni</span>",
+  "<span class=\"fd r\"></span><span class=\"fd y\"></span><span class=\"fd g\"></span><span class=\"deck-frame-title\">daily use</span>": "<span class=\"fd r\"></span><span class=\"fd y\"></span><span class=\"fd g\"></span><span class=\"deck-frame-title\">penggunaan harian</span>",
+  "<span class=\"teal\">#</span> research directly from the terminal": "<span class=\"teal\">#</span> riset langsung dari terminal",
+  "<span class=\"teal\">#</span> scripts · automation · API prototyping": "<span class=\"teal\">#</span> skrip · otomasi · prototipe API",
+  "<span class=\"teal\">#</span> read repo · edit · refactor · debug": "<span class=\"teal\">#</span> baca repo · edit · refactor · debug",
+  "<span class=\"teal\">#</span> data cleanup · file tooling": "<span class=\"teal\">#</span> pembersihan data · tooling file"
 };
 })();

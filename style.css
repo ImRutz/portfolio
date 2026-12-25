@@ -941,6 +941,18 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
 .deck-caption { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; text-align: center; }
 .deck-caption strong { font-size: 12.5px; letter-spacing: 0.14em; color: var(--amber-light); }
 .deck-caption span { font-size: 10.5px; letter-spacing: 0.1em; color: var(--dim); }
+.deck-extra {
+  margin-top: 12px;
+  background: #020707;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px -20px rgba(125, 211, 252, 0.45);
+}
+.deck-extra .deck-frame-bar { font-size: 10.5px; }
+.deck-extra-body { display: flex; flex-direction: column; gap: 4px; padding: 11px 12px 13px; }
+.deck-extra-body p { margin: 0; font-size: 11px; line-height: 1.65; color: var(--text); overflow-wrap: anywhere; }
+.deck-extra-body .prompt { color: var(--green); }
 .deck-info { padding-top: 2px; }
 .deck-heading { margin: 0 0 10px; font-size: 19px; font-weight: 800; color: var(--white); letter-spacing: 0.01em; }
 .deck-heading code { font-size: 0.8em; }
