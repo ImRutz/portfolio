@@ -628,9 +628,9 @@
     var lastFrame = 0;
 
     var COLORS = [
-      [45, 212, 191],   // teal
-      [45, 212, 191],
-      [94, 234, 212],   // teal-light
+      [56, 189, 248],   // sky-400
+      [56, 189, 248],
+      [96, 165, 250],   // blue-400
       [125, 211, 252],  // sky-300
       [125, 211, 252],
       [186, 230, 253]   // sky-200
@@ -680,7 +680,7 @@
           var d2 = dx * dx + dy * dy;
           if (d2 < LINK_DIST * LINK_DIST) {
             var alpha = (1 - Math.sqrt(d2) / LINK_DIST) * 0.22;
-            ctx.strokeStyle = 'rgba(45, 212, 191, ' + alpha.toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(56, 189, 248, ' + alpha.toFixed(3) + ')';
             ctx.lineWidth = 0.7;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
