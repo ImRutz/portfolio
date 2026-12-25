@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261225k" />
+  <link rel="stylesheet" href="./style.css?v=20261226a" />
 </head>
 <body>
 
@@ -110,7 +110,7 @@
           <div><dt>name</dt><dd class="white bold">Rutz</dd></div>
           <div><dt>location</dt><dd class="amber-light">Indonesia</dd></div>
           <div><dt>github</dt><dd><a class="teal" href="https://github.com/ImRutz" target="_blank" rel="noopener">github.com/ImRutz</a></dd></div>
-          <div><dt>projects</dt><dd><a class="teal" href="#projects">SpotRust</a> <span class="dim">|</span> <a class="teal" href="#projects">rust-dupfind</a> <span class="dim">|</span> <a class="teal" href="#projects">python-api</a> <span class="dim">|</span> <a class="teal" href="#projects">python-toolkit</a> <span class="dim">|</span> <a class="teal" href="#projects">laravel-api</a> <span class="dim">|</span> <a class="teal" href="#projects">laravel-belajar</a></dd></div>
+          <div><dt>projects</dt><dd><a class="teal" href="#projects">Rutz Game</a> <span class="dim">|</span> <a class="teal" href="#projects">SpotRust</a> <span class="dim">|</span> <a class="teal" href="#projects">rust-dupfind</a> <span class="dim">|</span> <a class="teal" href="#projects">python-api</a> <span class="dim">|</span> <a class="teal" href="#projects">python-toolkit</a> <span class="dim">|</span> <a class="teal" href="#projects">laravel-api</a> <span class="dim">|</span> <a class="teal" href="#projects">laravel-belajar</a></dd></div>
           <div><dt>socials</dt><dd><a class="amber-light" href="https://discord.com/users/imrutz" target="_blank" rel="noopener">Discord @imrutz</a></dd></div>
           <div><dt>focus</dt><dd class="gold">Laravel · REST API · Backend Development</dd></div>
           <div><dt>stack</dt><dd class="amber-light">PHP, Laravel 8, Python 3, Rust, MySQL, Docker, Git, Postman, REST API, HTML, CSS, JavaScript</dd></div>
@@ -284,6 +284,50 @@
     <!-- ============================== PROJECTS ============================== -->
     <section id="projects" class="section reveal">
       <h2 class="section-title"><span class="num">05 /</span> PROJECTS</h2>
+
+      <article class="project reveal">
+        <div class="project-head">
+          <div>
+            <h3 class="project-name"><span class="teal">▸</span> Rutz Game</h3>
+            <p class="project-tag">Top-up game store &amp; community · Rattle</p>
+          </div>
+          <span class="badge badge-teal">Rattle</span>
+        </div>
+        <p class="project-desc">
+          A bilingual online game top-up store written entirely in <strong>Rattle</strong> — the HTTP/1.1 server runs directly on
+          <code>std::net::TcpListener</code> with no web framework. Eight game channels, <strong>81 top-up packages</strong>,
+          <strong>17 payment methods</strong> and a complete order → invoice → confirmation flow.
+        </p>
+        <ul class="feature-list">
+          <li><span class="teal">✓</span> Pure Rattle backend — request parser, router, redirects, cookies, static files and TSV persistence in one ~3,000-line Rattle source file</li>
+          <li><span class="teal">✓</span> Catalog &amp; game channels — 8 games, 81 packages with prices and discount badges, official logos and key-art banners, searchable game list</li>
+          <li><span class="teal">✓</span> Payments — QRIS (Rp0 fee), 8 Indonesian banks via virtual account, and 8 international banks: Maybank, OCBC, UOB, DBS, HSBC, Standard Chartered, Citibank, Wise</li>
+          <li><span class="teal">✓</span> Community &amp; news — visitor stories saved to <code>data/community.tsv</code> (escaped + length-limited), 6 news articles, order guide and FAQ</li>
+          <li><span class="teal">✓</span> Bilingual ID / EN — one click swaps every page, alert and dynamic invoice; client-side artwork retry survives flaky connections</li>
+          <li><span class="teal">✓</span> Verified — <strong>109 checks</strong> in <code>tools/smoke_test.ps1</code>: pages, assets, order validation, confirmation flow, XSS escaping, ID/EN routing and idle connections</li>
+        </ul>
+        <details class="endpoints">
+          <summary>▾ view endpoints</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><span class="m get">GET</span></td><td><code>/</code>, <code>/games</code>, <code>/game/&lt;slug&gt;</code></td><td>Home, searchable game list, and per-game channel with packages + order form</td></tr>
+                <tr><td><span class="m post">POST</span></td><td><code>/order</code></td><td>Validate order data, generate invoice <code>RG-NNNNN-CCC</code>, save to <code>data/orders.tsv</code></td></tr>
+                <tr><td><span class="m get">GET</span></td><td><code>/invoice/&lt;id&gt;</code></td><td>Invoice with payment instructions (QRIS / virtual account / international transfer) and live status</td></tr>
+                <tr><td><span class="m post">POST</span></td><td><code>/invoice/&lt;id&gt;/confirm</code></td><td>I've Paid button — moves the invoice from Menunggu Pembayaran to Menunggu Verifikasi</td></tr>
+                <tr><td><span class="m get">GET</span> / <span class="m post">POST</span></td><td><code>/komunitas</code>, <code>/news</code>, <code>/panduan</code>, <code>/lacak</code></td><td>Community stories + submit form, news articles, guide &amp; FAQ, invoice tracking</td></tr>
+                <tr><td><span class="m get">GET</span></td><td><code>/lang/&lt;id|en&gt;?next=…</code></td><td>Set the language cookie and redirect back; every page is translated server-side</td></tr>
+                <tr><td><span class="m get">GET</span></td><td><code>/assets/…</code></td><td>Stylesheet, JS, QRIS image, wallpaper and 16 official game logo/banner files</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <div class="project-foot">
+          <div class="tags"><span>rattle</span><span>web-app</span><span>e-commerce</span><span>http-server</span><span>bilingual</span><span>qris</span></div>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/ImRutz/rattle-game-shop" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> view code</a>
+        </div>
+      </article>
 
             <article class="project reveal">
         <div class="project-head">
@@ -603,7 +647,7 @@
   <div class="crt" aria-hidden="true"></div>
   <div class="crt-band" aria-hidden="true"></div>
 
-  <script src="./i18n.js?v=20261225k"></script>
-  <script src="./script.js?v=20261225k"></script>
+  <script src="./i18n.js?v=20261226a"></script>
+  <script src="./script.js?v=20261226a"></script>
 </body>
 </html>

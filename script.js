@@ -30,6 +30,7 @@
     'print banner': 'cetak banner',
     'clear the screen': 'bersihkan layar',
     'SpotRust — SpotX-style Spotify ad-block patcher in Rust, 15 patches + helper': 'SpotRust — patcher ad-block Spotify ala SpotX dalam Rust, split-layout + lapisan DLL, 28 tes',
+    'Rutz Game — bilingual game top-up store written in Rattle, 109 checks (Rattle)': 'Rutz Game — toko top up game dua bahasa yang ditulis dengan Rattle, 109 cek (Rattle)',
     'rust-dupfind — zero-dependency duplicate file finder CLI, 34 tests (Rust)': 'rust-dupfind — CLI pencari file duplikat tanpa dependensi, 34 tes (Rust)',
     'python-api — Task REST API with FastAPI + SQLite, 21 pytest tests (Python)': 'python-api — REST API Tugas dengan FastAPI + SQLite, 21 tes pytest (Python)',
     'python-toolkit — zero-dependency pytool CLI, 49 unittest tests (Python)': 'python-toolkit — CLI pytool tanpa dependensi, 49 tes unittest (Python)',
@@ -362,6 +363,9 @@
     };
 
     var printProjects = function () {
+      print(tr('Rutz Game — bilingual game top-up store written in Rattle, 109 checks (Rattle)'), 'accent');
+      printHTML('  ' + link('https://github.com/ImRutz/rattle-game-shop', 'github.com/ImRutz/rattle-game-shop'));
+      print('');
       print(tr('SpotRust — SpotX-style Spotify ad-block patcher in Rust, 15 patches + helper'), 'accent');
       printHTML('  ' + link('https://github.com/ImRutz/SpotRust', 'github.com/ImRutz/SpotRust'));
       print('');
