@@ -29,7 +29,7 @@
     'how to reach me': 'cara menghubungi saya',
     'print banner': 'cetak banner',
     'clear the screen': 'bersihkan layar',
-    'Spotrust — SpotX-style Spotify ad-block patcher in Rust, 15 patches + helper': 'Spotrust — patcher ad-block Spotify ala SpotX dalam Rust, split-layout + lapisan DLL, 28 tes',
+    'SpotRust — SpotX-style Spotify ad-block patcher in Rust, 15 patches + helper': 'SpotRust — patcher ad-block Spotify ala SpotX dalam Rust, split-layout + lapisan DLL, 28 tes',
     'rust-dupfind — zero-dependency duplicate file finder CLI, 34 tests (Rust)': 'rust-dupfind — CLI pencari file duplikat tanpa dependensi, 34 tes (Rust)',
     'python-api — Task REST API with FastAPI + SQLite, 21 pytest tests (Python)': 'python-api — REST API Tugas dengan FastAPI + SQLite, 21 tes pytest (Python)',
     'python-toolkit — zero-dependency pytool CLI, 49 unittest tests (Python)': 'python-toolkit — CLI pytool tanpa dependensi, 49 tes unittest (Python)',
@@ -362,8 +362,8 @@
     };
 
     var printProjects = function () {
-      print(tr('Spotrust — SpotX-style Spotify ad-block patcher in Rust, 15 patches + helper'), 'accent');
-      printHTML('  ' + link('https://github.com/ImRutz/Spotrust', 'github.com/ImRutz/Spotrust'));
+      print(tr('SpotRust — SpotX-style Spotify ad-block patcher in Rust, 15 patches + helper'), 'accent');
+      printHTML('  ' + link('https://github.com/ImRutz/SpotRust', 'github.com/ImRutz/SpotRust'));
       print('');
       print(tr('rust-dupfind — zero-dependency duplicate file finder CLI, 34 tests (Rust)'), 'accent');
       printHTML('  ' + link('https://github.com/ImRutz/rust-dupfind', 'github.com/ImRutz/rust-dupfind'));
