@@ -9,6 +9,114 @@
   var reduceMotion = false;
 
   /* ----------------------------------------------------------------------
+     0. LANGUAGE (EN / ID)
+     ---------------------------------------------------------------------- */
+  var I18N = (window.SPOTRUST_I18N && window.SPOTRUST_I18N.id) || {};
+  var ID_STR = {
+    'Python 3.x (cli) · Laravel Artisan Terminal': 'Python 3.x (cli) · Terminal Laravel Artisan',
+    'cargo 1.x — also in the toolbox': 'cargo 1.x — juga ada di toolbox',
+    'OpenCode ready · Claude · Gemini · Codex on standby': 'OpenCode siap · Claude · Gemini · Codex siaga',
+    'open to collaborate': 'terbuka untuk kolaborasi',
+    '> ready_': '> siap_',
+    'PASS  Tests: 24 passed': 'PASS  Tes: 24 lulus',
+    'Available commands:': 'Perintah yang tersedia:',
+    'show this list of commands': 'tampilkan daftar perintah ini',
+    'short profile': 'profil singkat',
+    'list directory contents': 'daftar isi direktori',
+    'technologies in use': 'teknologi yang dipakai',
+    'AI command deck (daily agent)': 'dek perintah AI (agen harian)',
+    'list projects': 'daftar proyek',
+    'how to reach me': 'cara menghubungi saya',
+    'print banner': 'cetak banner',
+    'clear the screen': 'bersihkan layar',
+    'Spotrust — SpotX-style Spotify ad-block patcher in Rust, 15 patches + helper': 'Spotrust — patcher ad-block Spotify ala SpotX dalam Rust, split-layout + lapisan DLL, 28 tes',
+    'rust-dupfind — zero-dependency duplicate file finder CLI, 34 tests (Rust)': 'rust-dupfind — CLI pencari file duplikat tanpa dependensi, 34 tes (Rust)',
+    'python-api — Task REST API with FastAPI + SQLite, 21 pytest tests (Python)': 'python-api — REST API Tugas dengan FastAPI + SQLite, 21 tes pytest (Python)',
+    'python-toolkit — zero-dependency pytool CLI, 49 unittest tests (Python)': 'python-toolkit — CLI pytool tanpa dependensi, 49 tes unittest (Python)',
+    'laravel-api — REST API for Articles & Article Categories (Laravel 8)': 'laravel-api — REST API untuk Artikel & Kategori Artikel (Laravel 8)',
+    'laravel-belajar — REST API with 8 CRUD resources (Laravel 8)': 'laravel-belajar — REST API dengan 8 resource CRUD (Laravel 8)',
+    'Location: Indonesia': 'Lokasi: Indonesia',
+    'AI COMMAND DECK — daily driver': 'DEK PERINTAH AI — agen harian',
+    'DAILY FAVORITE': 'FAVORIT HARIAN',
+    'Daily coding workflow, repo edits & terminal tasks': 'Alur coding harian, edit repo & tugas terminal',
+    'DESIGN & UI': 'DESAIN & UI',
+    'Interface design, layout crafting & architecture': 'Desain antarmuka, perancangan layout & arsitektur',
+    'FREE & RESEARCH': 'GRATIS & RISET',
+    'Free multimodal model for fast research & synthesis': 'Model multimodal gratis untuk riset & sintesis cepat',
+    'PROBLEM SOLVING': 'PEMECAHAN MASALAH',
+    'Code generation, debugging & algorithmic solving': 'Pembuatan kode, debugging & pemecahan algoritmik',
+    'Rutz · Backend Developer · Indonesia': 'Rutz · Backend Developer · Indonesia',
+    'focus          : Laravel · REST API · Backend Development': 'fokus          : Laravel · REST API · Pengembangan Backend',
+    'also           : Python 3 · Rust': 'juga           : Python 3 · Rust',
+    'frontend       : HTML5 · CSS3 · JavaScript (vanilla)': 'frontend       : HTML5 · CSS3 · JavaScript (vanilla)',
+    'favorite_tool  : python (daily driver)': 'favorite_tool  : python (alat harian)',
+    'favorite_agent : OpenCode (daily driver)': 'favorite_agent : OpenCode (agen harian)',
+    'logout — see you later 👋': 'logout — sampai jumpa 👋',
+    'Rutz Artisan Terminal — v1.0': 'Rutz Artisan Terminal — v1.0',
+    'Type help for the list of available commands.': 'Ketik help untuk daftar perintah yang tersedia.',
+    'command not found: ': 'perintah tidak ditemukan: ',
+    ' — type "help"': ' — ketik "help"'
+  };
+  var META = {
+    en: { title: 'Rutz — Laravel, PHP, Python & Rust Developer', desc: "Rutz's portfolio — Backend Developer. Laravel 8, PHP, Python 3, Rust, MySQL, Docker — plus HTML5, CSS3 and JavaScript. REST APIs for articles, news, galleries, and announcements." },
+    id: { title: 'Rutz — Developer Laravel, PHP, Python & Rust', desc: 'Portofolio Rutz — Backend Developer. Laravel 8, PHP, Python 3, Rust, MySQL, Docker — plus HTML5, CSS3, dan JavaScript. REST API untuk artikel, berita, galeri, dan pengumuman.' }
+  };
+  var lang = (function () {
+    try {
+      var saved = window.localStorage.getItem('rutz-lang');
+      if (saved === 'en' || saved === 'id') return saved;
+    } catch (e) {}
+    try {
+      var q = new RegExp('[?&]lang=(en|id)').exec(window.location.search);
+      if (q) return q[1];
+    } catch (e) {}
+    return (navigator.language || '').toLowerCase().indexOf('id') === 0 ? 'id' : 'en';
+  })();
+  var i18nNodes = [];
+  var langHooks = [];
+  var tr = function (s) {
+    return lang === 'id' && Object.prototype.hasOwnProperty.call(ID_STR, s) ? ID_STR[s] : s;
+  };
+  var canon = function (el) { return el.innerHTML.replace(/\s+/g, ' ').trim(); };
+  var collectI18n = function () {
+    var walk = function (el) {
+      if (el.nodeType !== 1) return;
+      var tag = el.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE' || tag === 'SVG') return;
+      var key = canon(el);
+      if (Object.prototype.hasOwnProperty.call(I18N, key)) {
+        i18nNodes.push({ el: el, en: el.innerHTML, id: I18N[key] });
+        return;
+      }
+      for (var i = 0; i < el.children.length; i++) walk(el.children[i]);
+    };
+    walk(document.body);
+  };
+  var applyLang = function () {
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', META[lang].desc);
+    i18nNodes.forEach(function (n) { n.el.innerHTML = lang === 'id' ? n.id : n.en; });
+    var btns = document.querySelectorAll('.lang-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-lang') === lang ? 'true' : 'false');
+    }
+    langHooks.forEach(function (fn) { fn(); });
+  };
+  collectI18n();
+  var langBtns = document.querySelectorAll('.lang-btn');
+  for (var lb = 0; lb < langBtns.length; lb++) {
+    langBtns[lb].addEventListener('click', function () {
+      var next = this.getAttribute('data-lang');
+      if (next === lang) return;
+      lang = next;
+      try { window.localStorage.setItem('rutz-lang', lang); } catch (e) {}
+      applyLang();
+    });
+  }
+
+  /* ----------------------------------------------------------------------
      1. SCROLL REVEAL
      ---------------------------------------------------------------------- */
   var revealEls = document.querySelectorAll('.reveal');
@@ -174,16 +282,20 @@
     ['> ready_', 'accent']
   ];
 
+  var bootShown = 0;
+  var renderBoot = null;
   if (bootEl) {
-    var renderBoot = function (count) {
+    renderBoot = function (count) {
+      bootShown = count;
       bootEl.textContent = '';
       for (var i = 0; i < count; i++) {
         var span = document.createElement('span');
         span.className = bootLines[i][1];
-        span.textContent = bootLines[i][0] + '\n';
+        span.textContent = tr(bootLines[i][0]) + '\n';
         bootEl.appendChild(span);
       }
     };
+    langHooks.push(function () { renderBoot(bootShown); });
 
     if (reduceMotion) {
       renderBoot(bootLines.length);
@@ -245,45 +357,45 @@
         ['banner', 'print banner'],
         ['clear', 'clear the screen']
       ].forEach(function (row) {
-        printHTML('<span class="k">' + row[0].padEnd(10) + '</span> ' + row[1]);
+        printHTML('<span class="k">' + row[0].padEnd(10) + '</span> ' + tr(row[1]));
       });
     };
 
     var printProjects = function () {
-      print('Spotrust — SpotX-style Spotify ad-block patcher in Rust, 15 patches + helper', 'accent');
+      print(tr('Spotrust — SpotX-style Spotify ad-block patcher in Rust, 15 patches + helper'), 'accent');
       printHTML('  ' + link('https://github.com/ImRutz/Spotrust', 'github.com/ImRutz/Spotrust'));
       print('');
-      print('rust-dupfind — zero-dependency duplicate file finder CLI, 34 tests (Rust)', 'accent');
+      print(tr('rust-dupfind — zero-dependency duplicate file finder CLI, 34 tests (Rust)'), 'accent');
       printHTML('  ' + link('https://github.com/ImRutz/rust-dupfind', 'github.com/ImRutz/rust-dupfind'));
       print('');
-      print('python-api — Task REST API with FastAPI + SQLite, 21 pytest tests (Python)', 'accent');
+      print(tr('python-api — Task REST API with FastAPI + SQLite, 21 pytest tests (Python)'), 'accent');
       printHTML('  ' + link('https://github.com/ImRutz/python-api', 'github.com/ImRutz/python-api'));
       print('');
-      print('python-toolkit — zero-dependency pytool CLI, 49 unittest tests (Python)', 'accent');
+      print(tr('python-toolkit — zero-dependency pytool CLI, 49 unittest tests (Python)'), 'accent');
       printHTML('  ' + link('https://github.com/ImRutz/python-toolkit', 'github.com/ImRutz/python-toolkit'));
       print('');
-      print('laravel-api — REST API for Articles & Article Categories (Laravel 8)', 'accent');
+      print(tr('laravel-api — REST API for Articles & Article Categories (Laravel 8)'), 'accent');
       printHTML('  ' + link('https://github.com/ImRutz/laravel-api', 'github.com/ImRutz/laravel-api'));
       print('');
-      print('laravel-belajar — REST API with 8 CRUD resources (Laravel 8)', 'accent');
+      print(tr('laravel-belajar — REST API with 8 CRUD resources (Laravel 8)'), 'accent');
       printHTML('  ' + link('https://github.com/ImRutz/laravel-belajar', 'github.com/ImRutz/laravel-belajar'));
     };
 
     var printContact = function () {
       printHTML('GitHub  : ' + link('https://github.com/ImRutz', 'github.com/ImRutz'));
       printHTML('Discord : ' + link('https://discord.com/users/imrutz', 'discord.com/users/imrutz'));
-      print('Location: Indonesia', 'out');
+      print(tr('Location: Indonesia'), 'out');
     };
 
     var printAI = function () {
-      print('AI COMMAND DECK — daily driver', 'accent');
+      print(tr('AI COMMAND DECK — daily driver'), 'accent');
       [
         ['DAILY FAVORITE', 'OpenCode', 'Daily coding workflow, repo edits & terminal tasks'],
         ['DESIGN & UI', 'Claude', 'Interface design, layout crafting & architecture'],
         ['FREE & RESEARCH', 'Gemini', 'Free multimodal model for fast research & synthesis'],
         ['PROBLEM SOLVING', 'Codex', 'Code generation, debugging & algorithmic solving']
       ].forEach(function (row) {
-        printHTML('<span class="k">' + row[0].padEnd(16) + '</span> <span class="white bold">' + row[1] + '</span> <span class="dim">— ' + row[2] + '</span>');
+        printHTML('<span class="k">' + tr(row[0]).padEnd(16) + '</span> <span class="white bold">' + row[1] + '</span> <span class="dim">— ' + tr(row[2]) + '</span>');
       });
     };
 
@@ -310,12 +422,12 @@
           printHelp();
           break;
         case 'whoami':
-          print('Rutz · Backend Developer · Indonesia', 'accent');
-          print('focus          : Laravel · REST API · Backend Development', 'out');
-          print('also           : Python 3 · Rust', 'out');
-          print('frontend       : HTML5 · CSS3 · JavaScript (vanilla)', 'out');
-          print('favorite_tool  : python (daily driver)', 'out');
-          print('favorite_agent : OpenCode (daily driver)', 'out');
+          print(tr('Rutz · Backend Developer · Indonesia'), 'accent');
+          print(tr('focus          : Laravel · REST API · Backend Development'), 'out');
+          print(tr('also           : Python 3 · Rust'), 'out');
+          print(tr('frontend       : HTML5 · CSS3 · JavaScript (vanilla)'), 'out');
+          print(tr('favorite_tool  : python (daily driver)'), 'out');
+          print(tr('favorite_agent : OpenCode (daily driver)'), 'out');
           break;
         case 'ls':
         case 'ls -la':
@@ -352,15 +464,25 @@
           print(parts.slice(1).join(' '), 'out');
           break;
         case 'exit':
-          print('logout — see you later 👋', 'muted');
+          print(tr('logout — see you later 👋'), 'muted');
           break;
         default:
-          print('command not found: ' + name + ' — type "help"', 'warn');
+          print(tr('command not found: ') + name + tr(' — type "help"'), 'warn');
       }
     };
 
-    print('Rutz Artisan Terminal — v1.0', 'accent');
-    printHTML('Type <span class="k">help</span> for the list of available commands.', 'muted');
+    var printWelcome = function () {
+      print(tr('Rutz Artisan Terminal — v1.0'), 'accent');
+      var intro = tr('Type help for the list of available commands.');
+      printHTML(intro.replace('help', '<span class="k">help</span>'), 'muted');
+    };
+    var resetTerminal = function () {
+      out.textContent = '';
+      historyIndex = -1;
+      printWelcome();
+    };
+    printWelcome();
+    langHooks.push(resetTerminal);
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -666,4 +788,6 @@
      ---------------------------------------------------------------------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  applyLang();
 })();

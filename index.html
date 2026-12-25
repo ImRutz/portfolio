@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261225f" />
+  <link rel="stylesheet" href="./style.css?v=20261225g" />
 </head>
 <body>
 
@@ -36,6 +36,11 @@
       <div class="win-dots" aria-hidden="true"><span class="d r"></span><span class="d y"></span><span class="d g"></span></div>
       <span class="win-path">rutz@imrutz:~/portfolio</span>
       <span class="win-status"><span class="pulse"></span>online</span>
+      <div class="lang-switch" role="group" aria-label="Language / Bahasa">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+      </div>
     </div>
     <nav class="nav" aria-label="Main navigation">
       <a href="#about"><span class="dim">./</span>about</a>
@@ -269,16 +274,18 @@
           <span class="badge badge-rust">Rust</span>
         </div>
         <p class="project-desc">
-          A single native <strong>Rust</strong> binary that patches Spotify's desktop UI bundle (<code>xpui.spa</code>) directly
-          on disk — backs up the original, applies <strong>15 content-gated patches</strong>, injects a tiny runtime helper and
-          verifies the archive. No PowerShell, no Node.js, no runtime dependencies.
+          A single native <strong>Rust</strong> binary that patches Spotify's desktop client directly on disk — the UI bundle
+          (<code>xpui.spa</code>), <code>Spotify.exe</code> and <code>Spotify.dll</code>. Backs up the originals, applies
+          content-gated JS/CSS, binary and semantic DLL patches, then verifies everything. Covers both the classic
+          <strong>1.2.63.394</strong> client and the modern split-layout <strong>1.3.14.3042</strong> build.
         </p>
         <ul class="feature-list">
-          <li><span class="teal">✓</span> Safe by design — the pristine <code>xpui.spa</code> is backed up once as <code>xpui.spa.spotrust.bak</code>; <code>restore</code> puts the exact original bytes back and re-patching always starts from the backup</li>
-          <li><span class="teal">✓</span> Ad-block &amp; premium patches on the minified <code>xpui.js</code> / <code>xpui.css</code>: free account check, ad banners, playlist sponsorship, Sentry/logging, upgrade button &amp; menu, product state, forced experiments</li>
-          <li><span class="teal">✓</span> Injected <code>spotrust/spotrust.js</code> helper hides ad slots and premium upsell dialogs; <code>--hide-podcasts</code> hides podcast, episode and audiobook shelves on Home</li>
-          <li><span class="teal">✓</span> Content-gated patches — each probe literal is checked before its regex runs, so patches missing from a newer Spotify build are skipped and reported instead of failing</li>
-          <li><span class="teal">✓</span> Atomic archive write, running-Spotify detection, <code>status</code> / <code>verify</code> commands, <strong>13 tests</strong> (5 unit + 8 end-to-end) and a real 14 MB Spotify bundle patched in ~2 seconds</li>
+          <li><span class="teal">✓</span> Safe by design — every patched file is backed up once as <code>&lt;file&gt;.spotrust.bak</code>; <code>restore</code> puts the exact original bytes back, and stale backups refresh after a Spotify self-update</li>
+          <li><span class="teal">✓</span> Ad-block &amp; premium patches on the minified <code>xpui.js</code> / <code>xpui.css</code> (free account check, ad banners, playlist sponsorship, Sentry/logging, upgrade button &amp; menu, product state, forced experiments) plus the <code>spotrust.js</code> runtime helper</li>
+          <li><span class="teal">✓</span> Binary layer — 5 in-place <code>Spotify.exe</code> byte patches on classic builds, or 5 semantic x64 <code>Spotify.dll</code> patches + 2 <code>others.binary</code> patches on 1.3.x, with Authenticode signatures stripped</li>
+          <li><span class="teal">✓</span> Modern split-layout support — folds the webpack module table from <code>v8_context_snapshot.bin</code> into <code>xpui.js</code> in memory, so the same patch definitions still apply to 1.3.14+</li>
+          <li><span class="teal">✓</span> Auto-patch &amp; self-update — <code>spotrust autopatch</code> heals a broken patch, scheduled task <code>SpotrustAutoPatch</code> runs every 15 minutes, <code>spotrust update</code> replaces itself with the latest release, and a one-line PowerShell installer sets everything up</li>
+          <li><span class="teal">✓</span> Content-gated and verified — each patch probes its pattern and skips if missing; <strong>28 tests</strong> (14 unit + 14 CLI), <code>status</code> / <code>verify</code> commands and fixtures for both 1.2.63.394 and 1.3.14.3042</li>
         </ul>
         <details class="endpoints">
           <summary>▾ view CLI options</summary>
@@ -286,9 +293,11 @@
             <table>
               <thead><tr><th>Command / option</th><th>What it does</th></tr></thead>
               <tbody>
-                <tr><td><code>spotrust patch</code></td><td>Back up <code>xpui.spa</code>, apply patches, inject the helper, then verify the archive</td></tr>
-                <tr><td><code>spotrust restore</code></td><td>Restore the original <code>xpui.spa</code> from the backup (add <code>--remove-backup</code> to delete it)</td></tr>
-                <tr><td><code>spotrust status</code> / <code>verify</code></td><td>Show patch state, backup info and helper state / check archive, marker, helper files and links</td></tr>
+                <tr><td><code>spotrust patch</code></td><td>Back up the originals, patch <code>xpui.spa</code>, <code>Spotify.exe</code> / <code>Spotify.dll</code>, then verify everything</td></tr>
+                <tr><td><code>spotrust restore</code></td><td>Restore <code>xpui.spa</code>, <code>Spotify.exe</code> and the DLLs from backup (add <code>--remove-backup</code> to delete them)</td></tr>
+                <tr><td><code>spotrust autopatch</code></td><td>Quiet self-heal when the patch is healthy; skips while Spotify is running; <code>--install</code> / <code>--uninstall</code> manage the scheduled task, <code>--update</code> self-updates at most once a day</td></tr>
+                <tr><td><code>spotrust update</code></td><td>Download the latest Spotrust release, verify it, and replace the running executable</td></tr>
+                <tr><td><code>spotrust status</code> / <code>verify</code></td><td>Show JS, exe, DLL patch and signature state / fail if any expected patch is missing</td></tr>
                 <tr><td><code>-p, --path &lt;dir&gt;</code></td><td>Spotify install directory (default <code>%APPDATA%\Spotify</code>)</td></tr>
                 <tr><td><code>--hide-podcasts</code> / <code>--no-hide-upgrade</code></td><td>Hide podcast, episode and audiobook shelves on Home / keep the "Upgrade to Premium" buttons</td></tr>
                 <tr><td><code>--cache-limit &lt;MB&gt;</code></td><td>Storage cache override, 500–20000 MB (default 500)</td></tr>
@@ -298,7 +307,7 @@
           </div>
         </details>
         <div class="project-foot">
-          <div class="tags"><span>rust</span><span>spotify</span><span>adblock</span><span>patcher</span><span>cli</span><span>zero-runtime</span></div>
+          <div class="tags"><span>rust</span><span>spotify</span><span>adblock</span><span>patcher</span><span>binary-patching</span><span>auto-update</span></div>
           <a class="btn btn-ghost btn-sm" href="https://github.com/ImRutz/Spotrust" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> view code</a>
         </div>
       </article>
@@ -574,6 +583,7 @@
   <div class="crt" aria-hidden="true"></div>
   <div class="crt-band" aria-hidden="true"></div>
 
-  <script src="./script.js?v=20261225f"></script>
+  <script src="./i18n.js?v=20261225g"></script>
+  <script src="./script.js?v=20261225g"></script>
 </body>
 </html>
