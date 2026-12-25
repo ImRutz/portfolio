@@ -630,7 +630,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
   border: 1px solid var(--line2);
   color: var(--amber);
 }
-.contact-ic.fb { color: var(--blue); }
+.contact-ic.dc { color: #5865f2; }
 .contact-ic .ic { width: 22px; height: 22px; }
 .contact-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .contact-body strong { color: var(--white); font-size: 15px; letter-spacing: 0.02em; }

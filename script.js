@@ -250,6 +250,9 @@
     };
 
     var printProjects = function () {
+      print('Spotrust — SpotX-style Spotify ad-block patcher in Rust, 15 patches + helper', 'accent');
+      printHTML('  ' + link('https://github.com/ImRutz/Spotrust', 'github.com/ImRutz/Spotrust'));
+      print('');
       print('rust-dupfind — zero-dependency duplicate file finder CLI, 34 tests (Rust)', 'accent');
       printHTML('  ' + link('https://github.com/ImRutz/rust-dupfind', 'github.com/ImRutz/rust-dupfind'));
       print('');
@@ -267,9 +270,9 @@
     };
 
     var printContact = function () {
-      printHTML('GitHub   : ' + link('https://github.com/ImRutz', 'github.com/ImRutz'));
-      printHTML('Facebook : ' + link('https://www.facebook.com/PravaneoDiaz/', 'facebook.com/PravaneoDiaz'));
-      print('Location : Indonesia', 'out');
+      printHTML('GitHub  : ' + link('https://github.com/ImRutz', 'github.com/ImRutz'));
+      printHTML('Discord : ' + link('https://discord.com/users/imrutz', 'discord.com/users/imrutz'));
+      print('Location: Indonesia', 'out');
     };
 
     var printAI = function () {
