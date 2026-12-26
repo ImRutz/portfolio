@@ -204,7 +204,7 @@ input:focus-visible {
   height: 100%;
   width: 0;
   border-radius: 0 99px 99px 0;
-  background: linear-gradient(90deg, var(--sky), var(--mint), var(--lemon), var(--peach), var(--pink));
+  background: linear-gradient(90deg, #4f8df7, var(--sky));
 }
 
 /* ==========================================================================
