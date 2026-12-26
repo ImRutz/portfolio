@@ -1,7 +1,7 @@
 /* ==========================================================================
    RUTZ — casual corner of the internet
-   1. i18n (EN/ID)  2. scroll reveal  3. typing  4. interactive terminal
-   5. scroll bar + active nav  6. tilt cards  7. particle canvas  8. year
+   1. i18n (EN/ID)  1a. project filters  2. typing  3. interactive terminal
+   5. scroll bar + active nav + back to top  6. tilt cards + spotlight  7. particle canvas  8. year
    ========================================================================== */
 (function () {
   'use strict';
@@ -49,7 +49,7 @@
     'favorite_tool  : python (daily driver)': 'favorite_tool  : python (alat harian)',
     'favorite_agent : OpenCode (daily driver)': 'favorite_agent : OpenCode (agen harian)',
     'logout — see you later 👋': 'logout — sampai jumpa 👋',
-    'welcome to my little corner — v2.0': 'selamat datang di pojok kecilku — v2.0',
+    'welcome to my little corner — v3.0': 'selamat datang di pojok kecilku — v3.0',
     'Type help for the list of available commands.': 'Ketik help untuk daftar perintah yang tersedia.',
     'say hi to Suisei': 'sapa Suisei',
     'brew a virtual coffee': 'seduh kopi virtual',
@@ -143,6 +143,34 @@
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ----------------------------------------------------------------------
+     1a. PROJECT FILTER CHIPS
+     ---------------------------------------------------------------------- */
+  var filterChips = document.querySelectorAll('.filter-chip[data-filter]');
+  var projectCards = document.querySelectorAll('#projects .project[data-tags]');
+  if (filterChips.length && projectCards.length) {
+    var applyFilter = function (filter) {
+      projectCards.forEach(function (card) {
+        var tags = (card.getAttribute('data-tags') || '').split(/\s+/);
+        card.hidden = !(filter === 'all' || tags.indexOf(filter) !== -1);
+      });
+      filterChips.forEach(function (chip) {
+        var on = chip.getAttribute('data-filter') === filter;
+        chip.classList.toggle('is-active', on);
+        chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    };
+    filterChips.forEach(function (chip) {
+      chip.addEventListener('click', function () { applyFilter(chip.getAttribute('data-filter')); });
+    });
+    var filterGroup = document.querySelector('.project-filters');
+    if (filterGroup) {
+      langHooks.push(function () {
+        filterGroup.setAttribute('aria-label', lang === 'id' ? 'Filter proyek' : 'Filter projects');
+      });
+    }
   }
 
   /* ----------------------------------------------------------------------
@@ -276,6 +304,12 @@
     var history = [];
     var historyIndex = -1;
 
+    // Panel grows with its output (up to a cap) so the welcome + help list fit without a big empty box.
+    var sizeTerminal = function () {
+      out.style.height = 'auto';
+      var maxH = 420;
+      out.style.height = Math.max(220, Math.min(out.scrollHeight, maxH)) + 'px';
+    };
     var scrollDown = function () { out.scrollTop = out.scrollHeight; };
 
     var print = function (text, cls) {
@@ -283,6 +317,7 @@
       p.className = 't-line ' + (cls || 'out');
       p.textContent = text;
       out.appendChild(p);
+      sizeTerminal();
       scrollDown();
     };
 
@@ -291,6 +326,7 @@
       p.className = 't-line ' + (cls || 'out');
       p.innerHTML = html;
       out.appendChild(p);
+      sizeTerminal();
       scrollDown();
     };
 
@@ -299,7 +335,7 @@
     };
 
     var printHelp = function () {
-      print('Available commands:', 'accent');
+      print(tr('Available commands:'), 'accent');
       [
         ['help', 'show this list of commands'],
         ['whoami', 'short profile'],
@@ -420,6 +456,7 @@
           break;
         case 'clear':
           out.textContent = '';
+          sizeTerminal();
           break;
         case 'date':
           print(new Date().toString(), 'out');
@@ -469,9 +506,11 @@
     };
 
     var printWelcome = function () {
-      print(tr('welcome to my little corner — v2.0'), 'accent');
+      print(tr('welcome to my little corner — v3.0'), 'accent');
       var intro = tr('Type help for the list of available commands.');
       printHTML(intro.replace('help', '<span class="k">help</span>'), 'muted');
+      print('');
+      printHelp();
     };
     var resetTerminal = function () {
       out.textContent = '';
@@ -515,6 +554,15 @@
 
     if (termPanel) {
       termPanel.addEventListener('click', function () { input.focus(); });
+    }
+
+    var termResizeTimer = null;
+    window.addEventListener('resize', function () {
+      window.clearTimeout(termResizeTimer);
+      termResizeTimer = window.setTimeout(function () { sizeTerminal(); scrollDown(); }, 120);
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { sizeTerminal(); scrollDown(); });
     }
 
     var quickChips = document.querySelectorAll('.term-chip[data-cmd]');
@@ -573,6 +621,23 @@
       setActiveNav(current);
     }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
     sections.forEach(function (sec) { navIO.observe(sec); });
+  }
+
+  /* ----------------------------------------------------------------------
+     5b. BACK TO TOP BUTTON
+     ---------------------------------------------------------------------- */
+  var toTop = document.getElementById('to-top');
+  if (toTop) {
+    var toggleToTop = function () { toTop.classList.toggle('show', window.scrollY > 640); };
+    window.addEventListener('scroll', toggleToTop, { passive: true });
+    window.addEventListener('resize', toggleToTop);
+    toggleToTop();
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    langHooks.push(function () {
+      toTop.setAttribute('aria-label', lang === 'id' ? 'Kembali ke atas' : 'Back to top');
+    });
   }
 
   /* ----------------------------------------------------------------------

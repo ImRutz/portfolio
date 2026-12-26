@@ -231,6 +231,7 @@
       "handmade with plain HTML, CSS &amp; JS — no frameworks were harmed.": "dibuat manual dengan HTML, CSS &amp; JS polos — nggak ada framework yang tersakiti.",
       "open to collaborate": "terbuka untuk kolaborasi",
       "OpenCode + me": "OpenCode + aku",
+      "all": "semua",
       "mood": "suasana hati"
     }
   };

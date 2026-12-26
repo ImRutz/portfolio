@@ -10,7 +10,7 @@
   <meta property="og:description" content="Backend developer from Indonesia · Laravel, Python, Rust & vanilla JS. Side projects, daily tools and a terminal you can poke." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <link rel="stylesheet" href="./style.css?v=20261227a" />
+  <link rel="stylesheet" href="./style.css?v=20261227b" />
 </head>
 <body>
 
@@ -319,7 +319,16 @@
       <h2 class="section-title"><span class="num">05 /</span> things I've built</h2>
       <p class="section-lead">Side projects, experiments, and tools I actually use. Newest first — open a card for the nerdy details.</p>
 
-      <article class="project reveal">
+      <div class="project-filters" role="group" aria-label="Filter projects">
+        <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">all</button>
+        <button type="button" class="filter-chip" data-filter="node" aria-pressed="false">node.js</button>
+        <button type="button" class="filter-chip" data-filter="rattle" aria-pressed="false">rattle</button>
+        <button type="button" class="filter-chip" data-filter="rust" aria-pressed="false">rust</button>
+        <button type="button" class="filter-chip" data-filter="python" aria-pressed="false">python</button>
+        <button type="button" class="filter-chip" data-filter="laravel" aria-pressed="false">laravel</button>
+      </div>
+
+      <article class="project reveal" data-tags="node">
         <div class="project-head">
           <div>
             <h3 class="project-name"><span class="amber">▸</span> Larut</h3>
@@ -361,7 +370,7 @@
         </div>
       </article>
 
-      <article class="project reveal">
+      <article class="project reveal" data-tags="rattle">
         <div class="project-head">
           <div>
             <h3 class="project-name"><span class="teal">▸</span> Rutz Game</h3>
@@ -405,7 +414,7 @@
         </div>
       </article>
 
-            <article class="project reveal">
+      <article class="project reveal" data-tags="rust">
         <div class="project-head">
           <div>
             <h3 class="project-name"><span class="rust">▸</span> SpotRust</h3>
@@ -448,7 +457,7 @@
         </div>
       </article>
 
-<article class="project reveal">
+      <article class="project reveal" data-tags="rust">
         <div class="project-head">
           <div>
             <h3 class="project-name"><span class="rust">▸</span> rust-dupfind</h3>
@@ -491,7 +500,7 @@
         </div>
       </article>
 
-      <article class="project reveal">
+      <article class="project reveal" data-tags="python">
         <div class="project-head">
           <div>
             <h3 class="project-name"><span class="amber">▸</span> python-api</h3>
@@ -534,7 +543,7 @@
         </div>
       </article>
 
-      <article class="project reveal">
+      <article class="project reveal" data-tags="python">
         <div class="project-head">
           <div>
             <h3 class="project-name"><span class="teal">▸</span> python-toolkit</h3>
@@ -578,7 +587,7 @@
         </div>
       </article>
 
-      <article class="project reveal">
+      <article class="project reveal" data-tags="laravel">
         <div class="project-head">
           <div>
             <h3 class="project-name"><span class="amber">▸</span> laravel-api</h3>
@@ -618,7 +627,7 @@
         </div>
       </article>
 
-      <article class="project reveal">
+      <article class="project reveal" data-tags="laravel">
         <div class="project-head">
           <div>
             <h3 class="project-name"><span class="teal">▸</span> Learning Laravel</h3>
@@ -730,7 +739,11 @@
     </div>
   </footer>
 
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top">
+    <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>
+  </button>
+
   <script src="./i18n.js?v=20261227a"></script>
-  <script src="./script.js?v=20261227a"></script>
+  <script src="./script.js?v=20261227b"></script>
 </body>
 </html>

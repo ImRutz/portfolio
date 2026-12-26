@@ -16,9 +16,11 @@ Bilingual: **English / Bahasa Indonesia** via the `EN / ID` toggle in the header
 | `02 / my toolbox` | PHP 8, Laravel 8, Python 3, Rust, MySQL, Docker, Git, REST API, HTML5, CSS3, JavaScript |
 | `03 / my daily drivers` | Hoshimachi Suisei photo + `python` as the favourite daily tool with a tool table (Python 3, Laravel 8, PHP 8, Rust, HTML5, CSS3, JavaScript, MySQL, Docker) |
 | `04 / my AI sidekicks` | OpenCode agent photo + agent table & cards: OpenCode (Daily Favorite), Claude (Design & UI), Gemini (Free & Research), Codex (Problem Solving) |
-| `05 / things I've built` | `Larut` (zero-dependency Node.js anime streaming cinema: 30 titles, 528 episodes, Reaction Pulse heat strip, Skip Intro, WIB schedule, Top 10, roulette, curator studio, 16 integration test groups), `Rutz Game` (bilingual ID/EN online game top-up store written entirely in Rattle: custom `TcpListener` HTTP server, 8 game channels, 81 packages, QRIS + Indonesian &amp; international banks, 109 smoke checks), `SpotRust` (v0.3.3 Spotify ad-block patcher in Rust), `rust-dupfind`, `python-api`, `python-toolkit`, `laravel-api` and `Learning Laravel` with endpoint/command tables |
-| `06 / say hi to my terminal` | Interactive terminal with quick-command chips — try `help`, `whoami`, `projects`, `stack`, `suisei`, `coffee`, `hire-me`, `ai`, `contact`, `banner`, `clear` |
+| `05 / things I've built` | Filter chips (`all` / `node.js` / `rattle` / `rust` / `python` / `laravel`) + cards: `Larut` (zero-dependency Node.js anime streaming cinema: 30 titles, 528 episodes, Reaction Pulse heat strip, Skip Intro, WIB schedule, Top 10, roulette, curator studio, 16 integration test groups), `Rutz Game` (bilingual ID/EN online game top-up store written entirely in Rattle: custom `TcpListener` HTTP server, 8 game channels, 81 packages, QRIS + Indonesian &amp; international banks, 109 smoke checks), `SpotRust` (v0.3.3 Spotify ad-block patcher in Rust), `rust-dupfind`, `python-api`, `python-toolkit`, `laravel-api` and `Learning Laravel` with endpoint/command tables |
+| `06 / say hi to my terminal` | Interactive terminal that opens with the `help` list already printed — the output panel grows with its content up to a cap. Quick-command chips: `help`, `whoami`, `projects`, `stack`, `suisei`, `coffee`, `hire-me`, plus `ai`, `contact`, `banner`, `clear` |
 | `07 / let's chat` | GitHub & Discord (`imrutz`) plus a footer card |
+
+Nice touches: a floating back-to-top button appears once you scroll past the hero, cards get a soft cursor-follow spotlight (alongside the 3D tilt), section titles decode in, the mobile nav fits all seven links without scrolling, and sticker tags stay clear of the polaroid caption on small screens.
 
 ## Structure
 
@@ -26,7 +28,7 @@ Bilingual: **English / Bahasa Indonesia** via the `EN / ID` toggle in the header
 index.html          # all markup (English source)
 style.css           # theme + responsive layout (Bricolage Grotesque, Manrope, Space Mono via @font-face)
 i18n.js             # Indonesian translation map (canonical innerHTML -> Indonesian)
-script.js           # language switch, scroll reveal, title decode, typing effect, interactive terminal, tilt, particle canvas
+script.js           # language switch, scroll reveal, title decode, typing effect, project filters, interactive terminal, back-to-top, tilt + spotlight, particle canvas
 assets/
 ├── favicon.svg
 ├── fonts/          # bricolage-grotesque-latin-var.woff2, manrope, space-mono (OFL)
