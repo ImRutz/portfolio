@@ -382,7 +382,7 @@
       printHTML('  ' + link('https://github.com/ImRutz/laravel-api', 'github.com/ImRutz/laravel-api'));
       print('');
       print(tr('Learning Laravel - REST API with 8 CRUD resources (Laravel 8)'), 'accent');
-      printHTML('  ' + link('https://github.com/ImRutz/laravel-belajar', 'github.com/ImRutz/laravel-belajar'));
+      printHTML('  ' + link('https://github.com/ImRutz/learning-laravel', 'github.com/ImRutz/learning-laravel'));
     };
 
     var printContact = function () {
