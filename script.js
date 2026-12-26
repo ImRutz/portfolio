@@ -30,6 +30,7 @@
     'print banner': 'cetak banner',
     'clear the screen': 'bersihkan layar',
     'SpotRust v0.3.3 — SpotX-style Spotify ad-block patcher in Rust, hidden auto-patch task + no-window self-update': 'SpotRust v0.3.3 — patcher ad-block Spotify ala SpotX dalam Rust, tugas auto-patch tersembunyi + self-update tanpa jendela',
+    'Larut — zero-dependency anime streaming cinema in Node.js, 16 test groups (Node.js)': 'Larut — bioskop streaming anime tanpa dependensi dengan Node.js, 16 grup tes (Node.js)',
     'Rutz Game — bilingual game top-up store written in Rattle, 109 checks (Rattle)': 'Rutz Game — toko top up game dua bahasa yang ditulis dengan Rattle, 109 cek (Rattle)',
     'rust-dupfind — zero-dependency duplicate file finder CLI, 34 tests (Rust)': 'rust-dupfind — CLI pencari file duplikat tanpa dependensi, 34 tes (Rust)',
     'python-api — Task REST API with FastAPI + SQLite, 21 pytest tests (Python)': 'python-api — REST API Tugas dengan FastAPI + SQLite, 21 tes pytest (Python)',
@@ -363,6 +364,9 @@
     };
 
     var printProjects = function () {
+      print(tr('Larut — zero-dependency anime streaming cinema in Node.js, 16 test groups (Node.js)'), 'accent');
+      printHTML('  ' + link('https://github.com/ImRutz/larut', 'github.com/ImRutz/larut'));
+      print('');
       print(tr('Rutz Game — bilingual game top-up store written in Rattle, 109 checks (Rattle)'), 'accent');
       printHTML('  ' + link('https://github.com/ImRutz/rattle-game-shop', 'github.com/ImRutz/rattle-game-shop'));
       print('');
