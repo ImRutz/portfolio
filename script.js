@@ -35,7 +35,7 @@
     'python-api — Task REST API with FastAPI + SQLite, 21 pytest tests (Python)': 'python-api — REST API Tugas dengan FastAPI + SQLite, 21 tes pytest (Python)',
     'python-toolkit — zero-dependency pytool CLI, 49 unittest tests (Python)': 'python-toolkit — CLI pytool tanpa dependensi, 49 tes unittest (Python)',
     'laravel-api — REST API for Articles & Article Categories (Laravel 8)': 'laravel-api — REST API untuk Artikel & Kategori Artikel (Laravel 8)',
-    'laravel-belajar — REST API with 8 CRUD resources (Laravel 8)': 'laravel-belajar — REST API dengan 8 resource CRUD (Laravel 8)',
+    'Learning Laravel - REST API with 8 CRUD resources (Laravel 8)': 'Learning Laravel - REST API dengan 8 resource CRUD (Laravel 8)',
     'Location: Indonesia': 'Lokasi: Indonesia',
     'AI COMMAND DECK — daily driver': 'DEK PERINTAH AI — agen harian',
     'DAILY FAVORITE': 'FAVORIT HARIAN',
@@ -381,7 +381,7 @@
       print(tr('laravel-api — REST API for Articles & Article Categories (Laravel 8)'), 'accent');
       printHTML('  ' + link('https://github.com/ImRutz/laravel-api', 'github.com/ImRutz/laravel-api'));
       print('');
-      print(tr('laravel-belajar — REST API with 8 CRUD resources (Laravel 8)'), 'accent');
+      print(tr('Learning Laravel - REST API with 8 CRUD resources (Laravel 8)'), 'accent');
       printHTML('  ' + link('https://github.com/ImRutz/laravel-belajar', 'github.com/ImRutz/laravel-belajar'));
     };
 
