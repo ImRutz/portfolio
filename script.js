@@ -1,6 +1,7 @@
 /* ==========================================================================
-   RUTZ — Laravel Artisan Terminal Portfolio
-   1. scroll reveal   2. hero typing   3. boot log   4. interactive terminal
+   RUTZ — casual corner of the internet
+   1. i18n (EN/ID)  2. scroll reveal  3. typing  4. interactive terminal
+   5. scroll bar + active nav  6. tilt cards  7. particle canvas  8. year
    ========================================================================== */
 (function () {
   'use strict';
@@ -13,12 +14,6 @@
      ---------------------------------------------------------------------- */
   var I18N = (window.SPOTRUST_I18N && window.SPOTRUST_I18N.id) || {};
   var ID_STR = {
-    'Python 3.x (cli) · Laravel Artisan Terminal': 'Python 3.x (cli) · Terminal Laravel Artisan',
-    'cargo 1.x — also in the toolbox': 'cargo 1.x — juga ada di toolbox',
-    'OpenCode ready · Claude · Gemini · Codex on standby': 'OpenCode siap · Claude · Gemini · Codex siaga',
-    'open to collaborate': 'terbuka untuk kolaborasi',
-    '> ready_': '> siap_',
-    'PASS  Tests: 24 passed': 'PASS  Tes: 24 lulus',
     'Available commands:': 'Perintah yang tersedia:',
     'show this list of commands': 'tampilkan daftar perintah ini',
     'short profile': 'profil singkat',
@@ -54,14 +49,27 @@
     'favorite_tool  : python (daily driver)': 'favorite_tool  : python (alat harian)',
     'favorite_agent : OpenCode (daily driver)': 'favorite_agent : OpenCode (agen harian)',
     'logout — see you later 👋': 'logout — sampai jumpa 👋',
-    'Rutz Artisan Terminal — v1.0': 'Rutz Artisan Terminal — v1.0',
+    'welcome to my little corner — v2.0': 'selamat datang di pojok kecilku — v2.0',
     'Type help for the list of available commands.': 'Ketik help untuk daftar perintah yang tersedia.',
+    'say hi to Suisei': 'sapa Suisei',
+    'brew a virtual coffee': 'seduh kopi virtual',
+    'the short pitch': 'pitch singkat',
+    '★ Hoshimachi Suisei — my oshi. Blue hair, big voice, even bigger comedic timing.': '★ Hoshimachi Suisei — oshi-ku. Rambut biru, suara besar, timing komedi yang lebih besar.',
+    '"Bring it on!" — the only pep talk I need.': '"Bring it on!" — satu-satunya penyemangat yang kubutuhkan.',
+    'brewing... done. ☕ one virtual cup, zero calories.': 'menyeduh... selesai. ☕ satu cangkir virtual, nol kalori.',
+    'Backend dev, open to freelance & full-time collabs ✦': 'Backend dev, terbuka untuk kolaborasi freelance & full-time ✦',
+    'What I can help with:': 'Yang bisa kubantu:',
+    'Laravel / PHP REST APIs': 'REST API Laravel / PHP',
+    'Python scripts & automation': 'Skrip & otomasi Python',
+    'Rust CLIs & tooling': 'CLI & tooling Rust',
+    'Vanilla JS front-ends that stay light': 'Front-end JS vanilla yang tetap ringan',
+    'Say hi anytime — my inbox is open.': 'Sapa kapan saja — inbox-ku selalu terbuka.',
     'command not found: ': 'perintah tidak ditemukan: ',
     ' — type "help"': ' — ketik "help"'
   };
   var META = {
-    en: { title: 'Rutz — Laravel, PHP, Python & Rust Developer', desc: "Rutz's portfolio — Backend Developer. Laravel 8, PHP, Python 3, Rust, MySQL, Docker — plus HTML5, CSS3 and JavaScript. REST APIs for articles, news, galleries, and announcements." },
-    id: { title: 'Rutz — Developer Laravel, PHP, Python & Rust', desc: 'Portofolio Rutz — Backend Developer. Laravel 8, PHP, Python 3, Rust, MySQL, Docker — plus HTML5, CSS3, dan JavaScript. REST API untuk artikel, berita, galeri, dan pengumuman.' }
+    en: { title: 'Rutz — backend dev who likes making things', desc: "Hey, it's Rutz — a backend developer from Indonesia. Laravel, PHP, Python & Rust, plus vanilla HTML, CSS and JavaScript. Side projects, daily tools and a terminal you can poke." },
+    id: { title: 'Rutz — backend dev yang suka bikin hal-hal seru', desc: 'Hai, aku Rutz — backend developer asal Indonesia. Laravel, PHP, Python & Rust, plus HTML, CSS, dan JavaScript vanilla. Proyek sampingan, alat sehari-hari, dan terminal yang bisa kamu isengin.' }
   };
   var lang = (function () {
     try {
@@ -214,13 +222,13 @@
      ---------------------------------------------------------------------- */
   var typingEl = document.getElementById('typing');
   var commands = [
-    'python3 -m uvicorn app:main --reload',
-    'php artisan serve --port=8000',
+    'php artisan serve',
+    'python script.py',
     'cargo build --release',
-    'php artisan migrate --seed',
-    'curl -X POST /api/artikel',
-    'php artisan route:list --path=api',
-    'php artisan test'
+    'php artisan test',
+    'python -m pytest -q',
+    'opencode --daily',
+    'git push origin main'
   ];
 
   if (typingEl) {
@@ -257,63 +265,7 @@
   }
 
   /* ----------------------------------------------------------------------
-     3. BOOT LOG PANEL
-     ---------------------------------------------------------------------- */
-  var bootEl = document.getElementById('boot');
-  var bootLines = [
-    ['$ python3 --version', 'cmd'],
-    ['Python 3.x (cli) · Laravel Artisan Terminal', 'accent'],
-    ['$ php artisan --version', 'cmd'],
-    ['Laravel Framework 8.x', 'hl'],
-    ['$ php artisan route:list --path=api', 'cmd'],
-    ['GET|HEAD  api/artikel ............ artikel.index', 'ok'],
-    ['POST      api/artikel ............ artikel.store', 'ok'],
-    ['GET|HEAD  api/artikel/{id} ....... artikel.show', 'ok'],
-    ['PUT|PATCH api/artikel/{id} ....... artikel.update', 'ok'],
-    ['DELETE    api/artikel/{id} ....... artikel.destroy', 'ok'],
-    ['$ curl -i /api/artikel', 'cmd'],
-    ['HTTP/1.1 200 OK · application/json', 'accent'],
-    ['$ php artisan test --parallel', 'cmd'],
-    ['PASS  Tests: 24 passed', 'ok'],
-    ['$ cargo --version', 'cmd'],
-    ['cargo 1.x — also in the toolbox', 'accent'],
-    ['$ opencode --daily', 'cmd'],
-    ['OpenCode ready · Claude · Gemini · Codex on standby', 'accent'],
-    ['$ echo $STATUS', 'cmd'],
-    ['open to collaborate', 'hl'],
-    ['> ready_', 'accent']
-  ];
-
-  var bootShown = 0;
-  var renderBoot = null;
-  if (bootEl) {
-    renderBoot = function (count) {
-      bootShown = count;
-      bootEl.textContent = '';
-      for (var i = 0; i < count; i++) {
-        var span = document.createElement('span');
-        span.className = bootLines[i][1];
-        span.textContent = tr(bootLines[i][0]) + '\n';
-        bootEl.appendChild(span);
-      }
-    };
-    langHooks.push(function () { renderBoot(bootShown); });
-
-    if (reduceMotion) {
-      renderBoot(bootLines.length);
-    } else {
-      var shown = 0;
-      renderBoot(0);
-      var bootTimer = window.setInterval(function () {
-        shown++;
-        renderBoot(shown);
-        if (shown >= bootLines.length) window.clearInterval(bootTimer);
-      }, 65);
-    }
-  }
-
-  /* ----------------------------------------------------------------------
-     4. INTERACTIVE TERMINAL
+     3. INTERACTIVE TERMINAL
      ---------------------------------------------------------------------- */
   var out = document.getElementById('term-out');
   var form = document.getElementById('term-form');
@@ -356,6 +308,9 @@
         ['ai', 'AI command deck (daily agent)'],
         ['projects', 'list projects'],
         ['contact', 'how to reach me'],
+        ['suisei', 'say hi to Suisei'],
+        ['coffee', 'brew a virtual coffee'],
+        ['hire-me', 'the short pitch'],
         ['banner', 'print banner'],
         ['clear', 'clear the screen']
       ].forEach(function (row) {
@@ -408,21 +363,22 @@
     };
 
     var printBanner = function () {
-      print('╔══════════════════════════════╗', 'hl');
-      print('║  R U T Z  ·  backend_artisan ║', 'hl');
-      print('║  laravel · php · rest api    ║', 'accent');
-      print('╚══════════════════════════════╝', 'hl');
+      print('╭──────────────────────────────╮', 'hl');
+      print('│   r u t z  ·  backend dev    │', 'hl');
+      print('│   laravel · python · rust    │', 'accent');
+      print('╰──────────────────────────────╯', 'hl');
     };
 
     var run = function (raw) {
       var cmd = raw.trim();
-      printHTML('<span class="prompt">rutz@imrutz:~$</span> ' + cmd.replace(/[<>&]/g, function (c) {
+      printHTML('<span class="prompt">rutz@corner:~$</span> ' + cmd.replace(/[<>&]/g, function (c) {
         return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c];
       }), 'cmd');
       if (!cmd) return;
 
       var parts = cmd.split(/\s+/);
       var name = parts[0].toLowerCase();
+      if (name === 'sudo' && parts[1]) name = parts[1].toLowerCase();
 
       switch (name) {
         case 'help':
@@ -439,7 +395,7 @@
           break;
         case 'ls':
         case 'ls -la':
-          print('about/   stack/   artisan/   ai/   projects/   contact/   README.md', 'accent');
+          print('about/   stack/   daily/   ai/   projects/   terminal/   contact/   README.md', 'accent');
           break;
         case 'stack':
           print('PHP 8 · Laravel 8 · Python 3 · Rust', 'accent');
@@ -474,13 +430,46 @@
         case 'exit':
           print(tr('logout — see you later 👋'), 'muted');
           break;
+        case 'suisei':
+          print(tr('★ Hoshimachi Suisei — my oshi. Blue hair, big voice, even bigger comedic timing.'), 'hl');
+          print(tr('"Bring it on!" — the only pep talk I need.'), 'accent');
+          break;
+        case 'coffee':
+        case 'brew':
+          [
+            '      ( (',
+            '       ) )',
+            '    ........',
+            '    |      |]',
+            '    \\      /',
+            "     `----'"
+          ].forEach(function (line) { print(line, 'hl'); });
+          print(tr('brewing... done. ☕ one virtual cup, zero calories.'), 'accent');
+          break;
+        case 'hire-me':
+        case 'hire':
+        case 'collab':
+          print(tr('Backend dev, open to freelance & full-time collabs ✦'), 'accent');
+          print(tr('What I can help with:'), 'out');
+          [
+            ['Laravel / PHP REST APIs', 'Laravel & PHP'],
+            ['Python scripts & automation', 'Python'],
+            ['Rust CLIs & tooling', 'Rust'],
+            ['Vanilla JS front-ends that stay light', 'JS']
+          ].forEach(function (row) {
+            printHTML('  <span class="k">+</span> ' + tr(row[0]) + ' <span class="muted">(' + row[1] + ')</span>', 'out');
+          });
+          print(tr('Say hi anytime — my inbox is open.'), 'out');
+          printHTML('  Discord: ' + link('https://discord.com/users/imrutz', 'discord.com/users/imrutz'), 'out');
+          printHTML('  GitHub : ' + link('https://github.com/ImRutz', 'github.com/ImRutz'), 'out');
+          break;
         default:
           print(tr('command not found: ') + name + tr(' — type "help"'), 'warn');
       }
     };
 
     var printWelcome = function () {
-      print(tr('Rutz Artisan Terminal — v1.0'), 'accent');
+      print(tr('welcome to my little corner — v2.0'), 'accent');
       var intro = tr('Type help for the list of available commands.');
       printHTML(intro.replace('help', '<span class="k">help</span>'), 'muted');
     };
@@ -526,6 +515,15 @@
 
     if (termPanel) {
       termPanel.addEventListener('click', function () { input.focus(); });
+    }
+
+    var quickChips = document.querySelectorAll('.term-chip[data-cmd]');
+    for (var qi = 0; qi < quickChips.length; qi++) {
+      quickChips[qi].addEventListener('click', function () {
+        input.value = this.getAttribute('data-cmd') || '';
+        form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+        input.focus();
+      });
     }
   }
 
@@ -632,12 +630,12 @@
     var lastFrame = 0;
 
     var COLORS = [
-      [56, 189, 248],   // sky-400
-      [56, 189, 248],
-      [96, 165, 250],   // blue-400
-      [125, 211, 252],  // sky-300
-      [125, 211, 252],
-      [186, 230, 253]   // sky-200
+      [142, 203, 255],   // sky
+      [127, 227, 192],   // mint
+      [255, 183, 132],   // peach
+      [199, 185, 255],   // lilac
+      [255, 227, 138],   // lemon
+      [142, 203, 255]    // sky (extra weight)
     ];
 
     var rand = function (min, max) { return min + Math.random() * (max - min); };
@@ -684,7 +682,7 @@
           var d2 = dx * dx + dy * dy;
           if (d2 < LINK_DIST * LINK_DIST) {
             var alpha = (1 - Math.sqrt(d2) / LINK_DIST) * 0.22;
-            ctx.strokeStyle = 'rgba(56, 189, 248, ' + alpha.toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(142, 203, 255, ' + alpha.toFixed(3) + ')';
             ctx.lineWidth = 0.7;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -699,7 +697,7 @@
           var md2 = mdx * mdx + mdy * mdy;
           if (md2 < MOUSE_DIST * MOUSE_DIST) {
             var ma = (1 - Math.sqrt(md2) / MOUSE_DIST) * 0.38;
-            ctx.strokeStyle = 'rgba(125, 211, 252, ' + ma.toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(255, 227, 138, ' + ma.toFixed(3) + ')';
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
