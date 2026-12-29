@@ -24,6 +24,8 @@
     'how to reach me': 'cara menghubungi saya',
     'print banner': 'cetak banner',
     'clear the screen': 'bersihkan layar',
+    'HPBridge — native Android ↔ Windows desktop companion in Rust, 38 tests (Rust)': 'HPBridge — pendamping desktop Android ↔ Windows native dengan Rust, 38 tes (Rust)',
+    'Suistream — anime streaming demo on Laravel 12 + SQLite, 27 feature tests (Laravel 12)': 'Suistream — demo streaming anime dengan Laravel 12 + SQLite, 27 feature test (Laravel 12)',
     'SpotRust v0.3.3 — SpotX-style Spotify ad-block patcher in Rust, hidden auto-patch task + no-window self-update': 'SpotRust v0.3.3 — patcher ad-block Spotify ala SpotX dalam Rust, tugas auto-patch tersembunyi + self-update tanpa jendela',
     'Larut — zero-dependency anime streaming cinema in Node.js, 16 test groups (Node.js)': 'Larut — bioskop streaming anime tanpa dependensi dengan Node.js, 16 grup tes (Node.js)',
     'Rutz Game — bilingual game top-up store written in Rattle, 109 checks (Rattle)': 'Rutz Game — toko top up game dua bahasa yang ditulis dengan Rattle, 109 cek (Rattle)',
@@ -68,8 +70,8 @@
     ' — type "help"': ' — ketik "help"'
   };
   var META = {
-    en: { title: 'Rutz — backend dev who likes making things', desc: "Hey, it's Rutz — a backend developer from Indonesia. Laravel, PHP, Python & Rust, plus vanilla HTML, CSS and JavaScript. Side projects, daily tools and a terminal you can poke." },
-    id: { title: 'Rutz — backend dev yang suka bikin hal-hal seru', desc: 'Hai, aku Rutz — backend developer asal Indonesia. Laravel, PHP, Python & Rust, plus HTML, CSS, dan JavaScript vanilla. Proyek sampingan, alat sehari-hari, dan terminal yang bisa kamu isengin.' }
+    en: { title: 'Rutz — backend dev who likes making things', desc: "Hey, it's Rutz — a backend developer from Indonesia. Laravel, PHP, Python & Rust, plus vanilla HTML, CSS and JavaScript. REST APIs, Rust desktop tools, side projects and a terminal you can poke." },
+    id: { title: 'Rutz — backend dev yang suka bikin hal-hal seru', desc: 'Hai, aku Rutz — backend developer asal Indonesia. Laravel, PHP, Python & Rust, plus HTML, CSS, dan JavaScript vanilla. REST API, tool desktop Rust, proyek sampingan, dan terminal yang bisa kamu isengin.' }
   };
   var lang = (function () {
     try {
@@ -355,6 +357,12 @@
     };
 
     var printProjects = function () {
+      print(tr('HPBridge — native Android ↔ Windows desktop companion in Rust, 38 tests (Rust)'), 'accent');
+      printHTML('  ' + link('https://github.com/ImRutz/hp-bridge', 'github.com/ImRutz/hp-bridge'));
+      print('');
+      print(tr('Suistream — anime streaming demo on Laravel 12 + SQLite, 27 feature tests (Laravel 12)'), 'accent');
+      printHTML('  ' + link('https://github.com/ImRutz/suistream', 'github.com/ImRutz/suistream'));
+      print('');
       print(tr('Larut — zero-dependency anime streaming cinema in Node.js, 16 test groups (Node.js)'), 'accent');
       printHTML('  ' + link('https://github.com/ImRutz/larut', 'github.com/ImRutz/larut'));
       print('');
@@ -434,8 +442,8 @@
           print('about/   stack/   daily/   ai/   projects/   terminal/   contact/   README.md', 'accent');
           break;
         case 'stack':
-          print('PHP 8 · Laravel 8 · Python 3 · Rust', 'accent');
-          print('MySQL · Docker · Git · Postman · REST API', 'accent');
+          print('PHP 8 · Laravel 12 · Python 3 · Rust', 'accent');
+          print('egui · MySQL · Docker · Git · REST API', 'accent');
           print('HTML5 · CSS3 · JavaScript', 'accent');
           break;
         case 'ai':

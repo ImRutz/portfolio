@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rutz — backend dev who likes making things</title>
-  <meta name="description" content="Hey, it's Rutz — a backend developer from Indonesia. I build REST APIs with Laravel & MySQL, write Python scripts, poke at Rust CLIs, and make friendly interfaces with plain HTML, CSS & JavaScript." />
+  <meta name="description" content="Hey, it's Rutz - a backend developer from Indonesia. I build REST APIs with Laravel & MySQL, write Python scripts, build Rust tools & desktop apps, and make friendly interfaces with plain HTML, CSS & JavaScript." />
   <meta name="theme-color" content="#0c0f22" />
   <meta property="og:title" content="Rutz — backend dev who likes making things" />
   <meta property="og:description" content="Backend developer from Indonesia · Laravel, Python, Rust & vanilla JS. Side projects, daily tools and a terminal you can poke." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <link rel="stylesheet" href="./style.css?v=20261227c" />
+  <link rel="stylesheet" href="./style.css?v=20261229a" />
 </head>
 <body>
 
@@ -91,8 +91,8 @@
         <span class="sticker sticker-c" aria-hidden="true">OpenCode + me</span>
         <div class="now-card">
           <p class="now-head"><span class="pulse" aria-hidden="true"></span>currently building</p>
-          <a class="now-title" href="https://github.com/ImRutz/larut" target="_blank" rel="noopener"><span>Larut</span> <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <p class="now-desc">a midnight anime cinema on zero-dependency Node.js</p>
+          <a class="now-title" href="https://github.com/ImRutz/hp-bridge" target="_blank" rel="noopener"><span>HPBridge</span> <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p class="now-desc">my Android phone, natively bridged to Windows in Rust</p>
         </div>
       </div>
     </section>
@@ -146,7 +146,7 @@
             <div><dt>also speaks</dt><dd>Python · Rust · HTML · CSS · JS</dd></div>
             <div><dt>daily driver</dt><dd>python 🐍</dd></div>
             <div><dt>ai buddy</dt><dd>OpenCode</dd></div>
-            <div><dt>currently building</dt><dd><a class="inline-link" href="#projects">Larut</a></dd></div>
+            <div><dt>currently building</dt><dd><a class="inline-link" href="https://github.com/ImRutz/hp-bridge" target="_blank" rel="noopener">HPBridge</a></dd></div>
             <div><dt>mood</dt><dd><span class="chip chip-mint chip-sm">open to collaborate</span></dd></div>
           </dl>
         </aside>
@@ -164,7 +164,7 @@
         </article>
         <article class="stack-card" style="--accent:#ff2d20">
           <img src="./assets/stack/laravel.svg" alt="Laravel" width="44" height="44" loading="lazy" />
-          <h3>Laravel 8</h3><p>REST API · Eloquent · Schema</p>
+          <h3>Laravel 12</h3><p>REST API · Eloquent · Schema</p>
         </article>
         <article class="stack-card" style="--accent:#4b9ee0">
           <img src="./assets/stack/python.svg" alt="Python" width="44" height="44" loading="lazy" />
@@ -237,7 +237,7 @@
               <thead><tr><th>Category</th><th>Tool</th><th>Primary Role</th></tr></thead>
               <tbody>
                 <tr><td><span class="amber-light bold">Daily Favorite</span></td><td><span class="white bold">Python 3</span></td><td>Scripts, automation, API prototyping</td></tr>
-                <tr><td><span class="amber-light bold">Framework</span></td><td><span class="white bold">Laravel 8</span></td><td>REST API, routing, Eloquent &amp; migration</td></tr>
+                <tr><td><span class="amber-light bold">Framework</span></td><td><span class="white bold">Laravel 12</span></td><td>REST API, routing, Eloquent &amp; migration</td></tr>
                 <tr><td><span class="amber-light bold">Language</span></td><td><span class="white bold">PHP 8</span></td><td>Business logic &amp; backend processing</td></tr>
                 <tr><td><span class="amber-light bold">Language</span></td><td><span class="white bold">Rust</span></td><td>Systems programming, CLI, memory-safe tooling</td></tr>
                 <tr><td><span class="amber-light bold">Language</span></td><td><span class="white bold">HTML5</span></td><td>Semantic markup, accessible page structure</td></tr>
@@ -327,6 +327,87 @@
         <button type="button" class="filter-chip" data-filter="python" aria-pressed="false">python</button>
         <button type="button" class="filter-chip" data-filter="laravel" aria-pressed="false">laravel</button>
       </div>
+
+      <article class="project reveal" data-tags="rust">
+        <div class="project-head">
+          <div>
+            <h3 class="project-name"><span class="rust">▸</span> HPBridge</h3>
+            <p class="project-tag">Android phone ↔ Windows PC companion · Rust + egui</p>
+          </div>
+          <span class="badge badge-rust">Rust</span>
+        </div>
+        <p class="project-desc">
+          A native Windows desktop app that turns an Android phone into a local companion for your PC — notifications,
+          live remote control, files, photo backup, clipboard and notes in one <strong>Rust + egui</strong> window.
+          No browser, no server, no internet: just your own <code>adb</code> and <code>ffmpeg</code>.
+        </p>
+        <ul class="feature-list">
+          <li><span class="teal">✓</span> Remote control at ~30 fps — <code>screenrecord</code> H.264 on the phone is decoded through <code>ffmpeg</code> into MJPEG frames; click = tap, drag = swipe, hold = long-press, mouse wheel = scroll, plus Back / Home / Recents / Power / Volume buttons and text input from the PC keyboard</li>
+          <li><span class="teal">✓</span> Ten pages — Overview, Notifications, Screen, Remote, Files, Photo Backup, Clipboard, Notes, Device and Settings</li>
+          <li><span class="teal">✓</span> Real phone or demo mode — auto-detects over USB or Wi-Fi (<code>adb tcpip 5555</code>), and falls back to a complete simulated Xiaomi 15 with virtual files, demo photos and synthetic notifications</li>
+          <li><span class="teal">✓</span> Local-first privacy — notes, notification history, clipboard history and the backup index live in a local atomic <code>store.json</code>; no telemetry and no cloud</li>
+          <li><span class="teal">✓</span> Verified — <strong>38 unit tests</strong> and end-to-end testing on an Infinix HOT 20S (Android 12); ships as a portable ~10 MB <code>hp-bridge.exe</code> or a ready-to-run zip with <code>adb</code> + <code>ffmpeg</code></li>
+        </ul>
+        <details class="endpoints">
+          <summary>▾ view highlights</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Area</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>Remote HP</code></td><td>Live H.264 stream with touch, scroll, navigation buttons and typing; automatically falls back to <code>screencap</code> when ffmpeg or screenrecord is unavailable</td></tr>
+                <tr><td><code>Notifikasi</code></td><td>Mirrors phone notifications, filters by app, mutes noisy apps and toasts new arrivals</td></tr>
+                <tr><td><code>Berkas</code> &amp; <code>Cadangan Foto</code></td><td>Browse <code>/sdcard</code>, download/upload, create folders and delete; incremental photo backup from <code>DCIM/Camera</code> and <code>Pictures/Screenshots</code></td></tr>
+                <tr><td><code>Clipboard</code> &amp; <code>Catatan</code></td><td>Read and send clipboard text when the ROM supports it, plus pinned local quick notes</td></tr>
+                <tr><td><code>--demo</code> / <code>--page</code></td><td>Force the simulated device or jump straight to any of the ten pages</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <div class="project-foot">
+          <div class="tags"><span>rust</span><span>egui</span><span>android</span><span>adb</span><span>ffmpeg</span><span>desktop-app</span></div>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/ImRutz/hp-bridge" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> view code</a>
+        </div>
+      </article>
+
+      <article class="project reveal" data-tags="laravel">
+        <div class="project-head">
+          <div>
+            <h3 class="project-name"><span class="amber">▸</span> Suistream</h3>
+            <p class="project-tag">Anime streaming demo · Laravel 12 + SQLite</p>
+          </div>
+          <span class="badge badge-amber">Laravel 12</span>
+        </div>
+        <p class="project-desc">
+          A technical demo of an Indonesian anime streaming site built with <strong>Laravel 12</strong>, <strong>SQLite</strong>
+          and vanilla CSS/JS — from the hero carousel and searchable catalog to the video player, <strong>danmaku</strong>,
+          comments, watchlist and a complete admin panel.
+        </p>
+        <ul class="feature-list">
+          <li><span class="teal">✓</span> Streams that seek — local <code>GET /stream/{episode}</code> with HTTP Range (<code>206</code> / <code>416</code>), external URL redirects and iframe embeds, auto-resume and auto-next</li>
+          <li><span class="teal">✓</span> Danmaku &amp; community — colored floating comments with an on/off switch, one-level replies, and discussions on both anime and episode pages</li>
+          <li><span class="teal">✓</span> Watchlist &amp; history — one-click AJAX watchlist, progress saved every 10 seconds and on pause, seek or tab close, plus a Continue Watching row</li>
+          <li><span class="teal">✓</span> Admin panel — dashboard metrics and CRUD for anime, episodes, genres, comments and users, including poster, banner, thumbnail and <code>.mp4</code> uploads</li>
+          <li><span class="teal">✓</span> Hardened &amp; tested — <strong>27 feature tests / 221 assertions</strong>, login rate limiting, path-traversal protection and draft-anime guards</li>
+        </ul>
+        <details class="endpoints">
+          <summary>▾ view routes</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Method</th><th>Route</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><span class="m get">GET</span></td><td><code>/</code>, <code>/katalog</code>, <code>/anime/{slug}</code></td><td>Hero carousel with trending rows, filterable catalog, anime detail with episodes and recommendations</td></tr>
+                <tr><td><span class="m get">GET</span></td><td><code>/stream/{episode}</code></td><td>Local video streaming with HTTP Range support</td></tr>
+                <tr><td><span class="m get">GET</span> / <span class="m post">POST</span></td><td><code>/daftar-tontonan</code>, <code>/riwayat</code></td><td>Watchlist toggle and watch history with resume buttons</td></tr>
+                <tr><td><span class="m get">GET</span> / <span class="m post">POST</span></td><td><code>/admin</code>, <code>/admin/anime</code>, <code>/admin/episode</code></td><td>Admin dashboard and full CRUD for anime, episodes, genres, comments and users</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <div class="project-foot">
+          <div class="tags"><span>laravel</span><span>laravel12</span><span>php</span><span>sqlite</span><span>streaming</span><span>danmaku</span></div>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/ImRutz/suistream" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> view code</a>
+        </div>
+      </article>
 
       <article class="project reveal" data-tags="node">
         <div class="project-head">
@@ -743,7 +824,7 @@
     <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>
   </button>
 
-  <script src="./i18n.js?v=20261227a"></script>
-  <script src="./script.js?v=20261227b"></script>
+  <script src="./i18n.js?v=20261229a"></script>
+  <script src="./script.js?v=20261229a"></script>
 </body>
 </html>
